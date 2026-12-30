@@ -1,23 +1,30 @@
-# Ju Dahmer Ateliê — Loja Editorial Aquamórfica & Cadastrador Guiado
+# Ju Dahmer Ateliê — Loja Oficial
 
-Site oficial da **Ju Dahmer Ateliê** publicado no GitHub Pages:
+Loja online oficial do **Ju Dahmer Ateliê**, projetada exclusivamente para a experiência das clientes — catálogo aquamórfico imediato no celular e desktop, campanha personalizável, seleção de peças e pedido direto pelo WhatsApp `(41) 98836-7660`.
 
-- **Catálogo da loja:** https://lucasrodr07.github.io/Teste-Ju-Dahmer/
-- **Cadastrador guiado (1 Foto → 2 Dados → 3 Pronto):** https://lucasrodr07.github.io/Teste-Ju-Dahmer/?cadastro=1
-- **Personalizar Campanha (6 temas prontos):** https://lucasrodr07.github.io/Teste-Ju-Dahmer/?studio=1
-- **Repositório de cadastro (banco de dados JSON):** https://github.com/lucasrodr07/ju-dahmer-cadastro
+- **Loja oficial (clientes):** https://lucasrodr07.github.io/Teste-Ju-Dahmer/
+- **Painel de cadastro separado (dono da loja):** https://lucasrodr07.github.io/ju-dahmer-cadastro/
+- **Repositório de dados e cadastro:** https://github.com/lucasrodr07/ju-dahmer-cadastro
 
 ---
 
-## Frente A — Loja & Identidade Visual (*Orvalho & Cordão*)
-- **Estética aquamórfica botânica**: formas líquidas orgânicas que respiram suavemente em GPU, superfícies em vidro fosco com reflexo sutil (barra fixa, selo *Destaque*, botão de favoritar em gota e cards esculpidos), com **100% de botões em cor sólida (zero degradês)**.
-- **Catálogo imediato no celular (`390×844`) e desktop (`1440×900`)**: os primeiros produtos com foto, nome, preço e botão **Pedir** no WhatsApp (`41988367660`) já aparecem na primeira tela sem precisar rolar por um hero gigante.
-- **Campanha personalizável**: 6 temas prontos (*Dia das Mães*, *Dia dos Namorados*, *Natal*, *Aniversário/Presente*, *Coleção Nova* e *Sem campanha/Perene*).
+## Arquitetura separada em 2 repositórios
 
-## Frente B — Cadastrador Simples para o Celular (`?cadastro=1`)
-Pensado para qualquer pessoa usar no celular sem jargão técnico:
-1. **Passo 1 — Foto:** toque para escolher da galeria ou câmera; a foto é enquadrada em 3:4 e otimizada automaticamente para ficar leve (basta arrastar com o dedo ou aproximar).
-2. **Passo 2 — Dados:** nome da peça, preço, estilo (botões de toque) e descrição opcional — com **prévia ao vivo do card** igual ao que aparece para a cliente.
-3. **Passo 3 — Pronto:** confira o card final, salve no aparelho e baixe a **foto pronta** + o **catálogo atualizado** (`produtos.json`).
-- **Minhas peças:** lista visual com todas as 26+ peças para **Editar**, **Duplicar** ou **Excluir** (com confirmação em dois toques).
-- **Avançado (recolhido por padrão):** mantém SKU automático (`JD-027`), caminho da imagem, resolução/qualidade, download separado WebP/JPG, bloco JSON e conexão ao repositório [`lucasrodr07/ju-dahmer-cadastro`](https://github.com/lucasrodr07/ju-dahmer-cadastro) com fallback local automático (`?fallback=1`).
+1. **`Teste-Ju-Dahmer` (este repositório)** — Apenas a vitrine para clientes:
+   - Identidade autoral aquamórfica (*Orvalho & Cordão*) com botões 100% sólidos (sem degradê).
+   - Catálogo imediato logo ao abrir no celular (`390×844`) e desktop (`1440×900`), com busca, filtros por estilo/preço, ordenação, modal ampliado, seleção de peças e pedido pré-preenchido no WhatsApp.
+   - Consome automaticamente `produtos.json`, `campanha.json` e `config.json` do repositório público `lucasrodr07/ju-dahmer-cadastro`, mantendo espelho local (`data/` e `fallback-data.js`) caso a rede falhe.
+   - Aceita prévia rápida de campanha via URL, por exemplo `?campanha=natal` ou `?campanha=dia-dos-namorados`.
+
+2. **`ju-dahmer-cadastro` (cadastrador separado + banco de dados)** — Ferramenta própria da loja publicada em https://lucasrodr07.github.io/ju-dahmer-cadastro/:
+   - Cadastro guiado em 3 passos (**1 Foto → 2 Dados → 3 Pronto**) com conversor automático `3:4` (WebP + JPG), prévia ao vivo do card, lista **Minhas peças** e personalizador de **Campanha**.
+   - Bloco **Avançado** recolhido com SKU automático (`JD-027`), JSON pronto e arquivos para atualizar o repositório.
+
+---
+
+## Como atualizar produtos, fotos ou campanha
+
+1. Acesse o cadastrador separado em **https://lucasrodr07.github.io/ju-dahmer-cadastro/** no celular ou computador.
+2. Cadastre ou edite peças (ou troque o tema na aba **Campanha**) e baixe os arquivos prontos (`produtos.json`, `campanha.json` e/ou a foto otimizada).
+3. Suba os arquivos na branch `main` de **https://github.com/lucasrodr07/ju-dahmer-cadastro**.
+4. A loja oficial reflete automaticamente as mudanças sem precisar editar o código de `Teste-Ju-Dahmer`.
