@@ -4,6 +4,8 @@
     const REMOTE_CADASTRO_BASE = "https://raw.githubusercontent.com/lucasrodr07/ju-dahmer-cadastro/main/";
     const STORAGE_SELECTION_KEY = "ju_dahmer_selecao_v4";
     const FETCH_TIMEOUT_MS = 4500;
+    const REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const FINE_POINTER = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
 
     const WHATSAPP_SVG = `
         <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -29,6 +31,7 @@
         activeCampaignId: fallback.campanha.campanhaAtiva || "dia-das-maes",
         campaignOverrides: cloneData(fallback.campanha.personalizacao || {}),
         activeHighlightIndex: 0,
+        featuredPaused: false,
         categoria: "todos",
         busca: "",
         faixaPreco: "todos",
@@ -37,7 +40,9 @@
         selecao: [],
         modalProductId: null,
         filteredIds: [],
-        lastFocusedEl: null
+        lastFocusedEl: null,
+        touchStartX: 0,
+        touchStartY: 0
     };
 
     const dom = {
@@ -46,6 +51,7 @@
         navBrandSub: document.getElementById("navBrandSub"),
         navSelectionBtn: document.getElementById("navSelectionBtn"),
         selectionBadge: document.getElementById("selectionBadge"),
+        navProgressBar: document.getElementById("navProgressBar"),
         // Campaign Banner
         heroEyebrow: document.getElementById("heroEyebrow"),
         heroTitleLine1: document.getElementById("heroTitleLine1"),
@@ -53,9 +59,10 @@
         heroSubtitle: document.getElementById("heroSubtitle"),
         heroWaCta: document.getElementById("heroWaCta"),
         heroSecondaryCtaLabel: document.getElementById("heroSecondaryCtaLabel"),
-        heroPricePill: document.getElementById("heroPricePill"),
+        heroFeaturedStage: document.getElementById("heroFeaturedStage"),
         heroStagePhotoBtn: document.getElementById("heroStagePhotoBtn"),
         heroStageImg: document.getElementById("heroStageImg"),
+        heroStageInfo: document.getElementById("heroStageInfo"),
         heroStageNameBtn: document.getElementById("heroStageNameBtn"),
         heroStagePrice: document.getElementById("heroStagePrice"),
         heroStageDots: document.getElementById("heroStageDots"),
@@ -80,11 +87,18 @@
         footerWaBtn: document.getElementById("footerWaBtn"),
         footerWaLabel: document.getElementById("footerWaLabel"),
         footerCopyright: document.getElementById("footerCopyright"),
+        // Floating Mobile Sticky Selection Bar
+        stickySelectionBar: document.getElementById("stickySelectionBar"),
+        stickySelectionText: document.getElementById("stickySelectionText"),
+        stickySelectionTotal: document.getElementById("stickySelectionTotal"),
+        stickySelectionBtn: document.getElementById("stickySelectionBtn"),
         // Product Modal
         modalBackdrop: document.getElementById("modalBackdrop"),
         modalCloseBtn: document.getElementById("modalCloseBtn"),
         modalMedia: document.getElementById("modalMedia"),
         modalImg: document.getElementById("modalImg"),
+        modalContent: document.getElementById("modalContent"),
+        modalCounter: document.getElementById("modalCounter"),
         modalZoomBtn: document.getElementById("modalZoomBtn"),
         modalPrevBtn: document.getElementById("modalPrevBtn"),
         modalNextBtn: document.getElementById("modalNextBtn"),
@@ -92,6 +106,8 @@
         modalCategory: document.getElementById("modalCategory"),
         modalTitle: document.getElementById("modalTitle"),
         modalPrice: document.getElementById("modalPrice"),
+        modalStickyName: document.getElementById("modalStickyName"),
+        modalStickyPrice: document.getElementById("modalStickyPrice"),
         modalDescription: document.getElementById("modalDescription"),
         modalNoteInput: document.getElementById("modalNoteInput"),
         modalWaPreviewText: document.getElementById("modalWaPreviewText"),
@@ -265,6 +281,89 @@
         }
     }
 
+    // Scroll Storytelling Observer & Restrained Parallax
+    let revealObserver = null;
+    function initScrollRevealObserver() {
+        if (REDUCED_MOTION || typeof IntersectionObserver === "undefined") {
+            document.querySelectorAll(".reveal-el, .card-scroll-reveal").forEach((el) => el.classList.add("is-visible"));
+            return;
+        }
+        revealObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            },
+            { rootMargin: "0px 0px -30px 0px", threshold: 0.06 }
+        );
+
+        document.querySelectorAll(".reveal-el").forEach((el) => revealObserver.observe(el));
+    }
+
+    function observeCatalogCards() {
+        const cards = dom.productGrid.querySelectorAll(".card-scroll-reveal");
+        if (!cards.length) return;
+        if (REDUCED_MOTION || !revealObserver) {
+            cards.forEach((c) => c.classList.add("is-visible"));
+            return;
+        }
+        cards.forEach((c) => revealObserver.observe(c));
+    }
+
+    function initScrollProgressAndParallax() {
+        const parallaxNodes = Array.from(document.querySelectorAll("[data-parallax]"));
+        let ticking = false;
+
+        const update = () => {
+            ticking = false;
+            const scrollY = window.scrollY || window.pageYOffset || 0;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? Math.max(0, Math.min(1, scrollY / docHeight)) : 0;
+            if (dom.navProgressBar) {
+                dom.navProgressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+            }
+
+            if (!REDUCED_MOTION && parallaxNodes.length) {
+                parallaxNodes.forEach((el) => {
+                    const factor = parseFloat(el.getAttribute("data-parallax")) || 0;
+                    const shift = Math.max(-18, Math.min(18, scrollY * factor));
+                    el.style.setProperty("--parallax-y", `${shift.toFixed(1)}px`);
+                });
+            }
+        };
+
+        window.addEventListener(
+            "scroll",
+            () => {
+                if (!ticking) {
+                    ticking = true;
+                    window.requestAnimationFrame(update);
+                }
+            },
+            { passive: true }
+        );
+        update();
+    }
+
+    // Subtle Magnetic Micro-Interactions (Desktop Fine Pointer Only)
+    function initMagneticElements() {
+        if (!FINE_POINTER || REDUCED_MOTION) return;
+        document.querySelectorAll("[data-magnetic]").forEach((el) => {
+            el.addEventListener("mousemove", (e) => {
+                const rect = el.getBoundingClientRect();
+                const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
+                const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 6;
+                el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+            });
+            el.addEventListener("mouseleave", () => {
+                el.style.transform = "";
+            });
+        });
+    }
+
     // Campaign Engine
     function getResolvedCampaign() {
         const presets = state.campanhaConfig.presets || {};
@@ -297,7 +396,6 @@
         const c = getResolvedCampaign();
         const cores = c.cores || {};
         const root = document.documentElement;
-        const activeProds = getActiveCatalogProducts();
 
         if (cores.superficie) root.style.setProperty("--campaign-surface", cores.superficie);
         if (cores.superficieEscura) root.style.setProperty("--campaign-dark", cores.superficieEscura);
@@ -318,15 +416,8 @@
         dom.footerClosing.textContent = c.fechamento || "Ju Dahmer Ateliê";
         dom.footerCopyright.textContent = `${state.config.marca || "Ju Dahmer Ateliê"} · ${c.nome || "Catálogo"}`;
 
-        if (activeProds.length) {
-            const prices = activeProds.map((p) => p.precoNumero).filter((n) => n > 0);
-            const minP = Math.round(Math.min(...prices));
-            const maxP = Math.round(Math.max(...prices));
-            dom.heroPricePill.textContent = `${activeProds.length} peças · R$ ${minP}–${maxP}`;
-        }
-
         state.activeHighlightIndex = 0;
-        renderFeaturedStrip(c);
+        renderFeaturedStrip(c, false);
     }
 
     function getHighlightProducts(campaign) {
@@ -336,21 +427,36 @@
         return found.length ? found.slice(0, 3) : active.slice(0, 3);
     }
 
-    function renderFeaturedStrip(campaign) {
+    let featuredSwitchTimer = null;
+    function renderFeaturedStrip(campaign, animate = true) {
         const highlights = getHighlightProducts(campaign);
         if (!highlights.length) return;
         const safeIdx = Math.min(state.activeHighlightIndex, highlights.length - 1);
         const current = highlights[safeIdx];
 
-        dom.heroStageImg.classList.add("is-switching");
-        dom.heroStageImg.src = getProductDisplayImg(current, true);
-        dom.heroStageImg.alt = current.nome;
-        window.requestAnimationFrame(() => dom.heroStageImg.classList.remove("is-switching"));
+        const applyContent = () => {
+            dom.heroStageImg.src = getProductDisplayImg(current, true);
+            dom.heroStageImg.alt = current.nome;
+            dom.heroStagePhotoBtn.setAttribute("data-open-modal", String(current.id));
+            dom.heroStageNameBtn.textContent = current.nome;
+            dom.heroStageNameBtn.setAttribute("data-open-modal", String(current.id));
+            dom.heroStagePrice.textContent = current.preco;
+        };
 
-        dom.heroStagePhotoBtn.setAttribute("data-open-modal", String(current.id));
-        dom.heroStageNameBtn.textContent = current.nome;
-        dom.heroStageNameBtn.setAttribute("data-open-modal", String(current.id));
-        dom.heroStagePrice.textContent = current.preco;
+        if (animate && !REDUCED_MOTION) {
+            dom.heroStageImg.classList.add("is-switching");
+            dom.heroStageInfo.classList.add("is-switching");
+            window.clearTimeout(featuredSwitchTimer);
+            featuredSwitchTimer = window.setTimeout(() => {
+                applyContent();
+                window.requestAnimationFrame(() => {
+                    dom.heroStageImg.classList.remove("is-switching");
+                    dom.heroStageInfo.classList.remove("is-switching");
+                });
+            }, 130);
+        } else {
+            applyContent();
+        }
 
         dom.heroStageDots.innerHTML = highlights
             .map((item, idx) => {
@@ -362,6 +468,18 @@
                 `;
             })
             .join("");
+    }
+
+    function startFeaturedAutoRotate() {
+        if (REDUCED_MOTION) return;
+        window.setInterval(() => {
+            if (state.featuredPaused || document.hidden) return;
+            const c = getResolvedCampaign();
+            const highlights = getHighlightProducts(c);
+            if (highlights.length < 2) return;
+            state.activeHighlightIndex = (state.activeHighlightIndex + 1) % highlights.length;
+            renderFeaturedStrip(c, true);
+        }, 6500);
     }
 
     // Catalog Rendering
@@ -433,7 +551,7 @@
 
         const total = getActiveCatalogProducts().length;
         dom.catalogCount.textContent =
-            list.length === total ? `${total} peças disponíveis` : `${list.length} de ${total} peças`;
+            list.length === total ? `${total} peças na coleção` : `${list.length} de ${total} peças`;
 
         if (!list.length) {
             dom.productGrid.innerHTML = "";
@@ -449,15 +567,17 @@
                 const waUrl = buildWhatsAppUrl(buildWhatsAppMessage(product));
                 const isSaved = savedSet.has(product.id);
                 const descHtml = product.descricao ? `<p class="card-desc">${escapeHtml(product.descricao)}</p>` : "";
-                const delayMs = Math.min(idx, 7) * 35;
+                const revealClass = idx < 4 ? "card-instant" : "card-scroll-reveal";
+                const delayStyle = idx < 4 ? `style="animation-delay: ${idx * 45}ms"` : "";
 
                 return `
-                    <article class="product-card" data-product-id="${product.id}" style="animation-delay: ${delayMs}ms">
+                    <article class="product-card ${revealClass}" data-product-id="${product.id}" ${delayStyle}>
                         <div class="card-media">
                             <button type="button" class="card-photo-btn" data-open-modal="${product.id}" aria-label="Ver detalhes de ${escapeHtml(product.nome)}">
                                 ${buildPictureMarkup(product, idx < 4)}
                             </button>
                             ${product.destaque ? '<span class="card-drop-badge">Destaque</span>' : ""}
+                            <span class="card-peek-pill" aria-hidden="true">Ampliar peça</span>
                             <button
                                 type="button"
                                 class="card-fav-btn${isSaved ? " is-saved" : ""}"
@@ -493,9 +613,11 @@
                 `;
             })
             .join("");
+
+        observeCatalogCards();
     }
 
-    // Selection Drawer
+    // Selection Drawer & Floating Mobile Sticky Selection Bar
     function toggleFavorite(productId) {
         const product = getProductById(productId);
         if (!product) return;
@@ -512,9 +634,21 @@
     }
 
     function syncFavoriteUI() {
-        const count = state.selecao.length;
+        const items = state.selecao.map(getProductById).filter(Boolean);
+        const count = items.length;
+        const total = items.reduce((sum, item) => sum + item.precoNumero, 0);
+
         dom.selectionBadge.textContent = String(count);
         dom.selectionBadge.classList.toggle("is-empty", count === 0);
+
+        // Mobile floating sticky selection bar
+        if (count > 0) {
+            dom.stickySelectionText.textContent = count === 1 ? "1 peça na seleção" : `${count} peças na seleção`;
+            dom.stickySelectionTotal.textContent = formatBRL(total);
+            dom.stickySelectionBar.hidden = false;
+        } else {
+            dom.stickySelectionBar.hidden = true;
+        }
 
         const savedSet = new Set(state.selecao);
         document.querySelectorAll("[data-toggle-fav]").forEach((btn) => {
@@ -526,11 +660,11 @@
         });
 
         if (state.modalProductId !== null) updateModalFavButton(state.modalProductId);
-        renderSelectionDrawer();
+        renderSelectionDrawer(items, total);
     }
 
-    function renderSelectionDrawer() {
-        const items = state.selecao.map(getProductById).filter(Boolean);
+    function renderSelectionDrawer(itemsArg, totalArg) {
+        const items = itemsArg || state.selecao.map(getProductById).filter(Boolean);
         if (!items.length) {
             dom.drawerBody.innerHTML = `
                 <div class="drawer-empty">
@@ -559,7 +693,7 @@
             )
             .join("");
 
-        const total = items.reduce((sum, item) => sum + item.precoNumero, 0);
+        const total = typeof totalArg === "number" ? totalArg : items.reduce((sum, item) => sum + item.precoNumero, 0);
         dom.drawerTotalValue.textContent = formatBRL(total);
         const lines = items.map((item) => `• ${item.nome} (${item.preco})`).join("\n");
         dom.drawerWaBtn.href = buildWhatsAppUrl(`Olá, tudo bem? Tenho interesse nas seguintes peças:\n${lines}`);
@@ -587,7 +721,7 @@
         }
     }
 
-    // Product Detail Modal
+    // Product Detail Modal (Cross-Piece Transitions, Swipe, Zoom & Mobile Sticky Buy)
     function updateModalWhatsApp(product) {
         const msg = buildWhatsAppMessage(product, dom.modalNoteInput.value);
         dom.modalWaPreviewText.textContent = msg;
@@ -607,19 +741,22 @@
         dom.modalZoomBtn.querySelector("span").textContent = "Ampliar";
     }
 
-    function openModal(productId, updateHash = true) {
-        const product = getProductById(productId);
-        if (!product) return;
+    function populateModalContent(product) {
         const catMap = getCategoryMap();
-        state.modalProductId = product.id;
-        resetModalZoom();
+        const pool = state.filteredIds.includes(product.id)
+            ? state.filteredIds
+            : getActiveCatalogProducts().map((p) => p.id);
+        const pos = pool.indexOf(product.id);
 
         dom.modalImg.src = getProductDisplayImg(product, false);
         dom.modalImg.alt = product.nome;
+        dom.modalCounter.textContent = pos >= 0 ? `${pos + 1} / ${pool.length}` : `${product.id} / ${state.produtos.length}`;
         dom.modalCategory.textContent = catMap[product.categoria] || "Coleção";
         dom.modalSku.textContent = product.codigo;
         dom.modalTitle.textContent = product.nome;
         dom.modalPrice.textContent = product.preco;
+        dom.modalStickyName.textContent = product.nome;
+        dom.modalStickyPrice.textContent = product.preco;
         if (product.descricao) {
             dom.modalDescription.textContent = product.descricao;
             dom.modalDescription.hidden = false;
@@ -627,10 +764,34 @@
             dom.modalDescription.hidden = true;
         }
         dom.modalNoteInput.value = "";
-
         updateModalWhatsApp(product);
         updateModalFavButton(product.id);
-        openOverlay(dom.modalBackdrop, dom.modalCloseBtn);
+    }
+
+    let modalSwitchTimer = null;
+    function openModal(productId, updateHash = true, transitionDir = 0) {
+        const product = getProductById(productId);
+        if (!product) return;
+        const alreadyOpen = dom.modalBackdrop.classList.contains("is-open");
+        state.modalProductId = product.id;
+        resetModalZoom();
+
+        if (alreadyOpen && transitionDir !== 0 && !REDUCED_MOTION) {
+            const cls = transitionDir > 0 ? "is-switching-next" : "is-switching-prev";
+            dom.modalMedia.classList.add(cls);
+            dom.modalContent.classList.add("is-switching");
+            window.clearTimeout(modalSwitchTimer);
+            modalSwitchTimer = window.setTimeout(() => {
+                populateModalContent(product);
+                window.requestAnimationFrame(() => {
+                    dom.modalMedia.classList.remove("is-switching-next", "is-switching-prev");
+                    dom.modalContent.classList.remove("is-switching");
+                });
+            }, 130);
+        } else {
+            populateModalContent(product);
+            if (!alreadyOpen) openOverlay(dom.modalBackdrop, dom.modalCloseBtn);
+        }
 
         if (updateHash && window.location.hash !== `#peca-${product.id}`) {
             history.replaceState(null, "", `#peca-${product.id}`);
@@ -654,7 +815,7 @@
             : getActiveCatalogProducts().map((p) => p.id);
         const idx = pool.indexOf(state.modalProductId);
         if (idx === -1) return;
-        openModal(pool[(idx + dir + pool.length) % pool.length], true);
+        openModal(pool[(idx + dir + pool.length) % pool.length], true, dir);
     }
 
     function toggleModalZoom(event) {
@@ -728,16 +889,23 @@
 
     // Event Bindings
     function bindEvents() {
-        dom.navSelectionBtn.addEventListener("click", () => {
+        const openSelection = () => {
             renderSelectionDrawer();
             openOverlay(dom.drawerBackdrop, dom.drawerCloseBtn);
-        });
+        };
+        dom.navSelectionBtn.addEventListener("click", openSelection);
+        dom.stickySelectionBtn.addEventListener("click", openSelection);
+
+        dom.heroFeaturedStage.addEventListener("mouseenter", () => { state.featuredPaused = true; });
+        dom.heroFeaturedStage.addEventListener("mouseleave", () => { state.featuredPaused = false; });
+        dom.heroFeaturedStage.addEventListener("focusin", () => { state.featuredPaused = true; });
+        dom.heroFeaturedStage.addEventListener("focusout", () => { state.featuredPaused = false; });
 
         dom.heroStageDots.addEventListener("click", (e) => {
             const btn = e.target.closest("[data-hero-dot]");
             if (!btn) return;
             state.activeHighlightIndex = Number(btn.getAttribute("data-hero-dot")) || 0;
-            renderFeaturedStrip(getResolvedCampaign());
+            renderFeaturedStrip(getResolvedCampaign(), true);
         });
 
         dom.categoryTabs.addEventListener("click", (e) => {
@@ -811,7 +979,7 @@
             }
             const modalBtn = e.target.closest("[data-open-modal]");
             if (modalBtn) {
-                openModal(Number(modalBtn.getAttribute("data-open-modal")), true);
+                openModal(Number(modalBtn.getAttribute("data-open-modal")), true, 0);
                 return;
             }
             const removeBtn = e.target.closest("[data-remove-selection]");
@@ -820,7 +988,7 @@
             }
         });
 
-        // Product Modal Events
+        // Product Modal Events + Mobile Swipe Navigation
         dom.modalCloseBtn.addEventListener("click", closeModal);
         dom.modalBackdrop.addEventListener("click", (e) => {
             if (e.target === dom.modalBackdrop) closeModal();
@@ -830,6 +998,29 @@
         dom.modalZoomBtn.addEventListener("click", (e) => toggleModalZoom(e));
         dom.modalImg.addEventListener("click", (e) => toggleModalZoom(e));
         dom.modalMedia.addEventListener("mousemove", updateZoomOrigin);
+
+        dom.modalMedia.addEventListener(
+            "touchstart",
+            (e) => {
+                if (!e.touches || !e.touches.length) return;
+                state.touchStartX = e.touches[0].clientX;
+                state.touchStartY = e.touches[0].clientY;
+            },
+            { passive: true }
+        );
+        dom.modalMedia.addEventListener(
+            "touchend",
+            (e) => {
+                if (dom.modalMedia.classList.contains("is-zoomed") || !e.changedTouches || !e.changedTouches.length) return;
+                const dx = e.changedTouches[0].clientX - state.touchStartX;
+                const dy = e.changedTouches[0].clientY - state.touchStartY;
+                if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                    navigateModal(dx < 0 ? 1 : -1);
+                }
+            },
+            { passive: true }
+        );
+
         dom.modalNoteInput.addEventListener("input", () => {
             const p = getProductById(state.modalProductId);
             if (p) updateModalWhatsApp(p);
@@ -880,7 +1071,7 @@
         const match = window.location.hash.match(/^#peca-(\d+)$/);
         if (match) {
             const id = Number(match[1]);
-            if (getProductById(id)) openModal(id, false);
+            if (getProductById(id)) openModal(id, false, 0);
         }
     }
 
@@ -893,6 +1084,9 @@
         }
 
         state.selecao = loadSelection();
+        initScrollRevealObserver();
+        initScrollProgressAndParallax();
+        initMagneticElements();
         applyBrandConfig();
         applyCampaign();
         renderCategoryTabs();
@@ -900,6 +1094,7 @@
         syncFavoriteUI();
         bindEvents();
         checkHashDeepLink();
+        startFeaturedAutoRotate();
         syncFromCadastroRepo();
     }
 
