@@ -2,17 +2,17 @@
     "use strict";
 
     const REMOTE_CADASTRO_BASE = "https://raw.githubusercontent.com/lucasrodr07/ju-dahmer-cadastro/main/";
-    const STORAGE_SELECTION_KEY = "ju_dahmer_selecao_v3";
+    const STORAGE_SELECTION_KEY = "ju_dahmer_selecao_v4";
     const STORAGE_DRAFT_KEY = "ju_dahmer_draft_produtos_v1";
     const FETCH_TIMEOUT_MS = 4500;
 
     const WHATSAPP_SVG = `
-        <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
             <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
         </svg>`;
 
     const HEART_SVG = (filled) => `
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
         </svg>`;
 
@@ -22,15 +22,13 @@
 
     const fallback = window.JU_DAHMER_FALLBACK || { config: {}, produtos: [], campanha: { presets: {} } };
 
-    // Image Converter State
+    // Automatic 3:4 Image Converter State
     const converter = {
         sourceImg: null,
         originalSize: 0,
         zoom: 1,
         offsetX: 50,
         offsetY: 50,
-        outWidth: 900,
-        quality: 0.82,
         webpBlob: null,
         jpgBlob: null,
         previewDataUrl: "",
@@ -62,6 +60,9 @@
         filteredIds: [],
         adminSearch: "",
         activeManagerTab: "cadastrar",
+        wizardStep: 1,
+        wizardSaved: false,
+        pendingDeleteId: null,
         lastFocusedEl: null
     };
 
@@ -78,6 +79,7 @@
         heroSubtitle: document.getElementById("heroSubtitle"),
         heroWaCta: document.getElementById("heroWaCta"),
         heroSecondaryCtaLabel: document.getElementById("heroSecondaryCtaLabel"),
+        heroPricePill: document.getElementById("heroPricePill"),
         heroStagePhotoBtn: document.getElementById("heroStagePhotoBtn"),
         heroStageImg: document.getElementById("heroStageImg"),
         heroStageNameBtn: document.getElementById("heroStageNameBtn"),
@@ -108,8 +110,7 @@
         footerWaBtn: document.getElementById("footerWaBtn"),
         footerWaLabel: document.getElementById("footerWaLabel"),
         footerCopyright: document.getElementById("footerCopyright"),
-        floatWaBtn: document.getElementById("floatWaBtn"),
-        // Product Detail Modal
+        // Product Modal
         modalBackdrop: document.getElementById("modalBackdrop"),
         modalCloseBtn: document.getElementById("modalCloseBtn"),
         modalMedia: document.getElementById("modalMedia"),
@@ -135,61 +136,83 @@
         drawerTotalValue: document.getElementById("drawerTotalValue"),
         drawerWaBtn: document.getElementById("drawerWaBtn"),
         drawerClearBtn: document.getElementById("drawerClearBtn"),
-        // Manager / Cadastrador
+        // Manager Shell
         managerBackdrop: document.getElementById("managerBackdrop"),
         managerCloseBtn: document.getElementById("managerCloseBtn"),
-        managerSourceTag: document.getElementById("managerSourceTag"),
-        managerSourceText: document.getElementById("managerSourceText"),
-        managerDraftPill: document.getElementById("managerDraftPill"),
+        managerTitle: document.getElementById("managerTitle"),
+        managerSubtitle: document.getElementById("managerSubtitle"),
         managerProdCount: document.getElementById("managerProdCount"),
+        tabCadastrar: document.getElementById("tabCadastrar"),
         panelCadastrar: document.getElementById("panelCadastrar"),
         panelProdutos: document.getElementById("panelProdutos"),
         panelCampanha: document.getElementById("panelCampanha"),
-        // Product Form
-        formModeTitle: document.getElementById("formModeTitle"),
-        formSkuBadge: document.getElementById("formSkuBadge"),
-        formErrorBox: document.getElementById("formErrorBox"),
-        formSuccessBox: document.getElementById("formSuccessBox"),
-        productForm: document.getElementById("productForm"),
+        // Wizard Steps & Form
         prodEditId: document.getElementById("prodEditId"),
-        prodCodigo: document.getElementById("prodCodigo"),
-        prodPreco: document.getElementById("prodPreco"),
+        formErrorBox: document.getElementById("formErrorBox"),
+        stepPill1: document.getElementById("stepPill1"),
+        stepPill2: document.getElementById("stepPill2"),
+        stepPill3: document.getElementById("stepPill3"),
+        wizardStep1: document.getElementById("wizardStep1"),
+        wizardStep2: document.getElementById("wizardStep2"),
+        wizardStep3: document.getElementById("wizardStep3"),
+        step1Heading: document.getElementById("step1Heading"),
+        uploadTriggerText: document.getElementById("uploadTriggerText"),
+        imgUploadInput: document.getElementById("imgUploadInput"),
+        loadExistingToConverterBtn: document.getElementById("loadExistingToConverterBtn"),
+        converterErrorBox: document.getElementById("converterErrorBox"),
+        cropWorkspace: document.getElementById("cropWorkspace"),
+        cropCanvas: document.getElementById("cropCanvas"),
+        cropZoom: document.getElementById("cropZoom"),
+        resetCropBtn: document.getElementById("resetCropBtn"),
+        photoReadyPill: document.getElementById("photoReadyPill"),
+        step1NextBtn: document.getElementById("step1NextBtn"),
+        // Step 2
         prodNome: document.getElementById("prodNome"),
+        prodPreco: document.getElementById("prodPreco"),
         prodCategoria: document.getElementById("prodCategoria"),
+        styleChips: document.getElementById("styleChips"),
         prodDescricao: document.getElementById("prodDescricao"),
-        prodImagem: document.getElementById("prodImagem"),
         prodDestaque: document.getElementById("prodDestaque"),
         prodAtivo: document.getElementById("prodAtivo"),
+        livePreviewImg2: document.getElementById("livePreviewImg2"),
+        livePreviewBadge2: document.getElementById("livePreviewBadge2"),
+        livePreviewName2: document.getElementById("livePreviewName2"),
+        livePreviewPrice2: document.getElementById("livePreviewPrice2"),
+        step2BackBtn: document.getElementById("step2BackBtn"),
+        step2NextBtn: document.getElementById("step2NextBtn"),
+        // Step 3
+        step3Heading: document.getElementById("step3Heading"),
+        step3Lead: document.getElementById("step3Lead"),
+        livePreviewImg3: document.getElementById("livePreviewImg3"),
+        livePreviewBadge3: document.getElementById("livePreviewBadge3"),
+        livePreviewName3: document.getElementById("livePreviewName3"),
+        livePreviewPrice3: document.getElementById("livePreviewPrice3"),
+        livePreviewDesc3: document.getElementById("livePreviewDesc3"),
+        step3PreSaveActions: document.getElementById("step3PreSaveActions"),
+        step3BackBtn: document.getElementById("step3BackBtn"),
         saveProductBtn: document.getElementById("saveProductBtn"),
+        step3SavedBox: document.getElementById("step3SavedBox"),
+        finishTitle: document.getElementById("finishTitle"),
+        downloadReadyPhotoBtn: document.getElementById("downloadReadyPhotoBtn"),
+        downloadProdutosJsonBtn: document.getElementById("downloadProdutosJsonBtn"),
+        viewSavedInStoreBtn: document.getElementById("viewSavedInStoreBtn"),
         newProductBtn: document.getElementById("newProductBtn"),
-        // Image Converter
-        imgUploadInput: document.getElementById("imgUploadInput"),
-        converterErrorBox: document.getElementById("converterErrorBox"),
-        cropPreviewWrap: document.getElementById("cropPreviewWrap"),
-        cropCanvas: document.getElementById("cropCanvas"),
-        cropPlaceholder: document.getElementById("cropPlaceholder"),
-        cropZoom: document.getElementById("cropZoom"),
-        cropZoomVal: document.getElementById("cropZoomVal"),
-        cropOffsetX: document.getElementById("cropOffsetX"),
-        cropOffsetXVal: document.getElementById("cropOffsetXVal"),
-        cropOffsetY: document.getElementById("cropOffsetY"),
-        cropOffsetYVal: document.getElementById("cropOffsetYVal"),
+        // Collapsible Avançado
+        managerSourceTag: document.getElementById("managerSourceTag"),
+        managerSourceText: document.getElementById("managerSourceText"),
+        prodCodigo: document.getElementById("prodCodigo"),
+        prodImagem: document.getElementById("prodImagem"),
         cropSizeSelect: document.getElementById("cropSizeSelect"),
         cropQualitySelect: document.getElementById("cropQualitySelect"),
         converterStats: document.getElementById("converterStats"),
         statOrigSize: document.getElementById("statOrigSize"),
         statWebpSize: document.getElementById("statWebpSize"),
         statJpgSize: document.getElementById("statJpgSize"),
-        statTargetPath: document.getElementById("statTargetPath"),
         downloadWebpBtn: document.getElementById("downloadWebpBtn"),
         downloadJpgBtn: document.getElementById("downloadJpgBtn"),
-        // Code Generator
-        codeSkuLabel: document.getElementById("codeSkuLabel"),
         codeSnippetOutput: document.getElementById("codeSnippetOutput"),
         copySnippetBtn: document.getElementById("copySnippetBtn"),
-        downloadProdutosJsonBtn: document.getElementById("downloadProdutosJsonBtn"),
         copyProdutosJsonBtn: document.getElementById("copyProdutosJsonBtn"),
-        downloadConvertedImgBtn: document.getElementById("downloadConvertedImgBtn"),
         // Product List Tab
         adminSearchInput: document.getElementById("adminSearchInput"),
         listNewProductBtn: document.getElementById("listNewProductBtn"),
@@ -204,7 +227,6 @@
         studioTitle1: document.getElementById("studioTitle1"),
         studioTitle2: document.getElementById("studioTitle2"),
         studioSubtitle: document.getElementById("studioSubtitle"),
-        studioCta: document.getElementById("studioCta"),
         studioClosing: document.getElementById("studioClosing"),
         studioCopyJsonBtn: document.getElementById("studioCopyJsonBtn"),
         studioDownloadJsonBtn: document.getElementById("studioDownloadJsonBtn"),
@@ -213,25 +235,25 @@
         toast: document.getElementById("toast")
     };
 
-    // Helpers
-    function parsePriceNumber(precoStr) {
-        if (typeof precoStr === "number") return precoStr;
-        const cleaned = String(precoStr || "")
+    // Utility Helpers
+    function parsePriceNumber(raw) {
+        if (typeof raw === "number") return raw;
+        const cleaned = String(raw || "")
             .replace(/[^\d,.-]/g, "")
             .replace(/\./g, "")
             .replace(",", ".");
-        const parsed = parseFloat(cleaned);
-        return Number.isFinite(parsed) ? parsed : 0;
+        const n = parseFloat(cleaned);
+        return Number.isFinite(n) ? n : 0;
     }
 
-    function formatBRL(value) {
-        return Number(value || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    function formatBRL(val) {
+        return Number(val || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
     }
 
     function formatPriceString(raw) {
-        const num = parsePriceNumber(raw);
-        if (num <= 0) return "";
-        return `R$ ${num.toFixed(2).replace(".", ",")}`;
+        const n = parsePriceNumber(raw);
+        if (n <= 0) return "";
+        return `R$ ${n.toFixed(2).replace(".", ",")}`;
     }
 
     function formatSku(id) {
@@ -251,16 +273,14 @@
     function formatBytes(bytes) {
         if (!bytes) return "0 KB";
         if (bytes < 1024) return `${bytes} B`;
-        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
         return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
     }
 
     function resolveImageUrl(path) {
         if (!path) return "";
         if (/^(https?:|data:|blob:)/i.test(path)) return path;
-        if (path.startsWith("imagens/")) {
-            return `${REMOTE_CADASTRO_BASE}${encodeURI(path)}`;
-        }
+        if (path.startsWith("imagens/")) return `${REMOTE_CADASTRO_BASE}${encodeURI(path)}`;
         return path;
     }
 
@@ -306,14 +326,14 @@
     }
 
     function getProductDisplayImg(p, preferThumb = true) {
+        if (!p) return "assets/img/p1-480.webp";
         if (p.previewLocal) return p.previewLocal;
         if (preferThumb && p.thumb480) return p.thumb480;
         return p.imagem;
     }
 
     function getNextProductId() {
-        if (state.produtos.length === 0) return 1;
-        return Math.max(...state.produtos.map((p) => p.id)) + 1;
+        return state.produtos.length ? Math.max(...state.produtos.map((p) => p.id)) + 1 : 1;
     }
 
     function getCategoryMap() {
@@ -363,7 +383,7 @@
 
     function darkenHex(hex, factor = 0.54) {
         const clean = String(hex || "").replace("#", "");
-        if (!/^[0-9a-fA-F]{6}$/.test(clean)) return "#2E3621";
+        if (!/^[0-9a-fA-F]{6}$/.test(clean)) return "#2C3520";
         const r = Math.round(parseInt(clean.slice(0, 2), 16) * factor);
         const g = Math.round(parseInt(clean.slice(2, 4), 16) * factor);
         const b = Math.round(parseInt(clean.slice(4, 6), 16) * factor);
@@ -375,9 +395,7 @@
         dom.toast.textContent = message;
         dom.toast.classList.add("is-visible");
         window.clearTimeout(toastTimer);
-        toastTimer = window.setTimeout(() => {
-            dom.toast.classList.remove("is-visible");
-        }, 2600);
+        toastTimer = window.setTimeout(() => dom.toast.classList.remove("is-visible"), 2600);
     }
 
     function downloadBlob(blob, filename) {
@@ -413,12 +431,12 @@
             document.execCommand("copy");
             showToast(successMsg);
         } catch {
-            showToast("Selecione e copie o código manualmente.");
+            showToast("Copie o texto manualmente.");
         }
         ta.remove();
     }
 
-    // Draft & Selection Persistence
+    // Storage
     function loadSelection() {
         try {
             const raw = localStorage.getItem(STORAGE_SELECTION_KEY);
@@ -436,7 +454,7 @@
         try {
             localStorage.setItem(STORAGE_SELECTION_KEY, JSON.stringify(state.selecao));
         } catch {
-            // Storage unavailable
+            // ignore
         }
     }
 
@@ -445,8 +463,7 @@
             const raw = localStorage.getItem(STORAGE_DRAFT_KEY);
             if (!raw) return null;
             const parsed = JSON.parse(raw);
-            if (!Array.isArray(parsed) || parsed.length === 0) return null;
-            return normalizeProducts(parsed);
+            return Array.isArray(parsed) && parsed.length ? normalizeProducts(parsed) : null;
         } catch {
             return null;
         }
@@ -461,12 +478,10 @@
             }));
             localStorage.setItem(STORAGE_DRAFT_KEY, JSON.stringify(serializable));
         } catch {
-            // If storage quota exceeded due to large data URLs, save without inline preview data URLs
             try {
-                const compact = state.produtos.map(productToCleanJsonObject);
-                localStorage.setItem(STORAGE_DRAFT_KEY, JSON.stringify(compact));
+                localStorage.setItem(STORAGE_DRAFT_KEY, JSON.stringify(state.produtos.map(productToCleanJsonObject)));
             } catch {
-                // Keep in memory
+                // memory only
             }
         }
         syncDraftUI();
@@ -486,17 +501,16 @@
         renderCategoryTabs();
         renderCatalog();
         renderAdminProductList();
-        resetProductFormToNew();
-        showToast("Rascunho descartado. Catálogo original restaurado.");
+        resetWizardToNew();
+        showToast("Loja restaurada para o catálogo publicado.");
     }
 
     function syncDraftUI() {
         dom.draftBanner.hidden = !state.hasDraft;
-        dom.managerDraftPill.hidden = !state.hasDraft;
         dom.listDiscardDraftBtn.hidden = !state.hasDraft;
         dom.managerProdCount.textContent = String(state.produtos.length);
         if (state.hasDraft) {
-            dom.draftBannerText.textContent = `Rascunho local ativo (${state.produtos.length} produtos no aparelho) — baixe o produtos.json no Cadastrador para publicar.`;
+            dom.draftBannerText.textContent = `Prévia com suas alterações (${state.produtos.length} peças neste aparelho).`;
         }
     }
 
@@ -521,7 +535,6 @@
         dom.heroWaCta.href = waBase;
         dom.editorialWaBtn.href = waBase;
         dom.footerWaBtn.href = waBase;
-        dom.floatWaBtn.href = waBase;
         dom.editorialPhone.textContent = `WhatsApp · ${waDisplay}`;
         dom.footerWaLabel.textContent = `WhatsApp · ${waDisplay}`;
     }
@@ -530,7 +543,7 @@
         const c = getResolvedCampaign();
         const cores = c.cores || {};
         const root = document.documentElement;
-        const activeCount = getActiveCatalogProducts().length;
+        const activeProds = getActiveCatalogProducts();
 
         if (cores.superficie) root.style.setProperty("--campaign-surface", cores.superficie);
         if (cores.superficieEscura) root.style.setProperty("--campaign-dark", cores.superficieEscura);
@@ -541,15 +554,22 @@
         }
 
         if (c.tituloPagina) document.title = c.tituloPagina;
-        dom.heroEyebrow.textContent = `${c.eyebrow || "Ateliê Autoral"} · ${activeCount} peças`;
+        dom.heroEyebrow.textContent = c.eyebrow || "Ateliê Autoral";
         dom.heroTitleLine1.textContent = c.tituloLinha1 || "";
         dom.heroTitleEmphasis.textContent = c.tituloDestaque || "Ju Dahmer Ateliê";
         dom.heroSubtitle.textContent = c.subtitulo || "";
-        dom.heroSecondaryCtaLabel.textContent = c.ctaSecundario || "Pedir no WhatsApp";
+        dom.heroSecondaryCtaLabel.textContent = c.ctaSecundario || "Falar no WhatsApp";
         dom.editorialQuote.textContent = c.fraseEditorial || "";
         dom.editorialSub.textContent = c.subEditorial || "";
         dom.footerClosing.textContent = c.fechamento || "Ju Dahmer Ateliê";
         dom.footerCopyright.textContent = `${state.config.marca || "Ju Dahmer Ateliê"} · ${c.nome || "Catálogo"}`;
+
+        if (activeProds.length) {
+            const prices = activeProds.map((p) => p.precoNumero).filter((n) => n > 0);
+            const minP = Math.round(Math.min(...prices));
+            const maxP = Math.round(Math.max(...prices));
+            dom.heroPricePill.textContent = `${activeProds.length} peças · R$ ${minP}–${maxP}`;
+        }
 
         state.activeHighlightIndex = 0;
         renderFeaturedStrip(c);
@@ -569,8 +589,11 @@
         const safeIdx = Math.min(state.activeHighlightIndex, highlights.length - 1);
         const current = highlights[safeIdx];
 
+        dom.heroStageImg.classList.add("is-switching");
         dom.heroStageImg.src = getProductDisplayImg(current, true);
         dom.heroStageImg.alt = current.nome;
+        window.requestAnimationFrame(() => dom.heroStageImg.classList.remove("is-switching"));
+
         dom.heroStagePhotoBtn.setAttribute("data-open-modal", String(current.id));
         dom.heroStageNameBtn.textContent = current.nome;
         dom.heroStageNameBtn.setAttribute("data-open-modal", String(current.id));
@@ -581,7 +604,7 @@
                 const active = idx === safeIdx;
                 return `
                     <button type="button" class="featured-dot-btn${active ? " is-active" : ""}" role="tab" aria-selected="${active}" data-hero-dot="${idx}" aria-label="Destacar ${escapeHtml(item.nome)}">
-                        ${escapeHtml(item.codigo)}
+                        ${idx + 1}
                     </button>
                 `;
             })
@@ -659,9 +682,10 @@
         state.filteredIds = list.map((p) => p.id);
 
         const total = getActiveCatalogProducts().length;
-        dom.catalogCount.textContent = list.length === total ? `${total} peças` : `${list.length} de ${total} peças`;
+        dom.catalogCount.textContent =
+            list.length === total ? `${total} peças disponíveis` : `${list.length} de ${total} peças`;
 
-        if (list.length === 0) {
+        if (!list.length) {
             dom.productGrid.innerHTML = "";
             dom.emptyState.hidden = false;
             return;
@@ -674,16 +698,16 @@
             .map((product, idx) => {
                 const waUrl = buildWhatsAppUrl(buildWhatsAppMessage(product));
                 const isSaved = savedSet.has(product.id);
-                const descHtml = product.descricao
-                    ? `<p class="card-desc">${escapeHtml(product.descricao)}</p>`
-                    : "";
+                const descHtml = product.descricao ? `<p class="card-desc">${escapeHtml(product.descricao)}</p>` : "";
+                const delayMs = Math.min(idx, 7) * 35;
 
                 return `
-                    <article class="product-card" data-product-id="${product.id}">
+                    <article class="product-card" data-product-id="${product.id}" style="animation-delay: ${delayMs}ms">
                         <div class="card-media">
                             <button type="button" class="card-photo-btn" data-open-modal="${product.id}" aria-label="Ver detalhes de ${escapeHtml(product.nome)}">
                                 ${buildPictureMarkup(product, idx < 4)}
                             </button>
+                            ${product.destaque ? '<span class="card-drop-badge">Destaque</span>' : ""}
                             <button
                                 type="button"
                                 class="card-fav-btn${isSaved ? " is-saved" : ""}"
@@ -696,23 +720,23 @@
                         </div>
 
                         <div class="card-body">
-                            <div class="card-meta-row">
-                                <span class="card-sku">${escapeHtml(product.codigo)}${product.destaque ? ' <span class="card-featured-tag">· Destaque</span>' : ""}</span>
-                                <span class="card-price">${escapeHtml(product.preco)}</span>
-                            </div>
                             <h3 class="card-title">
                                 <button type="button" class="card-title-btn" data-open-modal="${product.id}">
                                     ${escapeHtml(product.nome)}
                                 </button>
                             </h3>
+                            <div class="card-price-row">
+                                <span class="card-price">${escapeHtml(product.preco)}</span>
+                                <span class="card-sku-subtle">${escapeHtml(product.codigo)}</span>
+                            </div>
                             ${descHtml}
                             <div class="card-actions">
-                                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="card-wa-btn" aria-label="Pedir ${escapeHtml(product.nome)} via WhatsApp">
+                                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="card-wa-btn" aria-label="Pedir ${escapeHtml(product.nome)} pelo WhatsApp">
                                     ${WHATSAPP_SVG}
                                     <span class="card-wa-full">Pedir no WhatsApp</span>
-                                    <span class="card-wa-short">WhatsApp</span>
+                                    <span class="card-wa-short">Pedir</span>
                                 </a>
-                                <button type="button" class="card-detail-btn" data-open-modal="${product.id}">Ver</button>
+                                <button type="button" class="card-detail-btn" data-open-modal="${product.id}">Detalhes</button>
                             </div>
                         </div>
                     </article>
@@ -772,10 +796,10 @@
             .map(
                 (item) => `
                 <div class="drawer-item">
-                    <img src="${escapeHtml(getProductDisplayImg(item, true))}" alt="${escapeHtml(item.nome)}" class="drawer-item-img" width="56" height="75" loading="lazy">
+                    <img src="${escapeHtml(getProductDisplayImg(item, true))}" alt="${escapeHtml(item.nome)}" class="drawer-item-img" width="58" height="77" loading="lazy">
                     <div>
                         <p class="drawer-item-name">${escapeHtml(item.nome)}</p>
-                        <p class="drawer-item-price">${escapeHtml(item.codigo)} · ${escapeHtml(item.preco)}</p>
+                        <p class="drawer-item-price">${escapeHtml(item.preco)}</p>
                     </div>
                     <button type="button" class="drawer-close" data-remove-selection="${item.id}" aria-label="Remover ${escapeHtml(item.nome)}">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -787,7 +811,7 @@
 
         const total = items.reduce((sum, item) => sum + item.precoNumero, 0);
         dom.drawerTotalValue.textContent = formatBRL(total);
-        const lines = items.map((item) => `• ${item.codigo} — ${item.nome} (${item.preco})`).join("\n");
+        const lines = items.map((item) => `• ${item.nome} (${item.preco})`).join("\n");
         dom.drawerWaBtn.href = buildWhatsAppUrl(`Olá, tudo bem? Tenho interesse nas seguintes peças:\n${lines}`);
         dom.drawerFooter.hidden = false;
     }
@@ -843,8 +867,8 @@
 
         dom.modalImg.src = getProductDisplayImg(product, false);
         dom.modalImg.alt = product.nome;
-        dom.modalSku.textContent = product.codigo;
         dom.modalCategory.textContent = catMap[product.categoria] || "Coleção";
+        dom.modalSku.textContent = product.codigo;
         dom.modalTitle.textContent = product.nome;
         dom.modalPrice.textContent = product.preco;
         if (product.descricao) {
@@ -901,11 +925,12 @@
     }
 
     // =========================================================================
-    // ÁREA DA LOJA: CADASTRADOR + CONVERSOR 3:4 + GERADOR DE CÓDIGO + CAMPANHA
+    // FRONT B: GUIDED 3-STEP LAYMAN WIZARD (1 Foto → 2 Dados → 3 Pronto)
     // =========================================================================
 
     function switchManagerTab(tabName) {
         state.activeManagerTab = tabName;
+        state.pendingDeleteId = null;
         document.querySelectorAll("[data-manager-tab]").forEach((btn) => {
             const active = btn.getAttribute("data-manager-tab") === tabName;
             btn.classList.toggle("is-active", active);
@@ -924,7 +949,7 @@
         renderAdminProductList();
         renderStudioControls();
         switchManagerTab(tabName);
-        updateLiveCodeSnippet();
+        updateLivePreviewAndCode();
         openOverlay(dom.managerBackdrop, dom.managerCloseBtn);
     }
 
@@ -937,11 +962,51 @@
         syncDraftUI();
     }
 
+    function clearFormError() {
+        dom.formErrorBox.hidden = true;
+        [dom.prodNome, dom.prodPreco, dom.prodCodigo, dom.prodImagem].forEach((el) => el.classList.remove("is-invalid"));
+    }
+
+    function showFormError(msg, focusEl) {
+        dom.formErrorBox.textContent = msg;
+        dom.formErrorBox.hidden = false;
+        if (focusEl) {
+            focusEl.classList.add("is-invalid");
+            focusEl.focus();
+        }
+    }
+
+    function setWizardStep(stepNum) {
+        clearFormError();
+        state.wizardStep = stepNum;
+        dom.wizardStep1.hidden = stepNum !== 1;
+        dom.wizardStep2.hidden = stepNum !== 2;
+        dom.wizardStep3.hidden = stepNum !== 3;
+
+        [dom.stepPill1, dom.stepPill2, dom.stepPill3].forEach((pill, i) => {
+            const n = i + 1;
+            pill.classList.toggle("is-active", n === stepNum);
+            pill.classList.toggle("is-done", n < stepNum || (state.wizardSaved && n === 3));
+        });
+
+        updateLivePreviewAndCode();
+        dom.panelCadastrar.closest(".manager-body").scrollTop = 0;
+    }
+
     function getSuggestedImageFilename(ext = "webp") {
         const skuSlug = slugify(dom.prodCodigo.value || formatSku(getNextProductId())) || "jd-novo";
         const nameSlug = slugify(dom.prodNome.value || "colar");
-        const base = nameSlug ? `${skuSlug}-${nameSlug}` : skuSlug;
-        return `${base}.${ext}`;
+        return nameSlug ? `${skuSlug}-${nameSlug}.${ext}` : `${skuSlug}.${ext}`;
+    }
+
+    function getCurrentWizardPreviewImage() {
+        if (converter.previewDataUrl) return converter.previewDataUrl;
+        const editId = Number(dom.prodEditId.value) || null;
+        if (editId) {
+            const existing = getProductById(editId);
+            if (existing) return getProductDisplayImg(existing, true);
+        }
+        return "assets/img/p1-480.webp";
     }
 
     function buildDraftObjectFromForm() {
@@ -961,7 +1026,7 @@
         const obj = {
             id,
             codigo,
-            nome: nome || "Nome do produto",
+            nome: nome || "Nome da peça",
             preco,
             categoria,
             descricao,
@@ -976,62 +1041,44 @@
         return obj;
     }
 
-    function updateLiveCodeSnippet() {
+    function updateLivePreviewAndCode() {
+        // Keep auto filename synced if a new photo was loaded and path wasn't hand-edited
+        if (converter.sourceImg && !dom.prodImagem.dataset.manualEdit) {
+            dom.prodImagem.value = `imagens/${getSuggestedImageFilename(converter.preferredFormat)}`;
+        }
+
         const obj = buildDraftObjectFromForm();
-        dom.formSkuBadge.textContent = obj.codigo;
-        dom.codeSkuLabel.textContent = obj.codigo;
+        const previewImg = getCurrentWizardPreviewImage();
+        const displayName = dom.prodNome.value.trim() || "Nome da peça";
+        const displayPrice = formatPriceString(dom.prodPreco.value) || "R$ 0,00";
+
+        // Update Step 2 & Step 3 live storefront card previews
+        dom.livePreviewImg2.src = previewImg;
+        dom.livePreviewName2.textContent = displayName;
+        dom.livePreviewPrice2.textContent = displayPrice;
+        dom.livePreviewBadge2.hidden = !obj.destaque;
+
+        dom.livePreviewImg3.src = previewImg;
+        dom.livePreviewName3.textContent = displayName;
+        dom.livePreviewPrice3.textContent = displayPrice;
+        dom.livePreviewBadge3.hidden = !obj.destaque;
+        if (obj.descricao) {
+            dom.livePreviewDesc3.textContent = obj.descricao;
+            dom.livePreviewDesc3.hidden = false;
+        } else {
+            dom.livePreviewDesc3.hidden = true;
+        }
+
+        // Keep technical Avançado JSON snippet synced underneath
         dom.codeSnippetOutput.textContent = JSON.stringify(obj, null, 2);
-
-        if (converter.sourceImg) {
-            const fname = getSuggestedImageFilename(converter.preferredFormat);
-            dom.statTargetPath.textContent = `imagens/${fname}`;
-            if (!dom.prodImagem.dataset.manualEdit) {
-                dom.prodImagem.value = `imagens/${fname}`;
-                dom.codeSnippetOutput.textContent = JSON.stringify(buildDraftObjectFromForm(), null, 2);
-            }
-        }
     }
 
-    function clearFormAlerts() {
-        dom.formErrorBox.hidden = true;
-        dom.formSuccessBox.hidden = true;
-        [dom.prodCodigo, dom.prodPreco, dom.prodNome, dom.prodImagem].forEach((el) => el.classList.remove("is-invalid"));
-    }
-
-    function showFormError(message, fieldEl) {
-        dom.formSuccessBox.hidden = true;
-        dom.formErrorBox.textContent = message;
-        dom.formErrorBox.hidden = false;
-        if (fieldEl) {
-            fieldEl.classList.add("is-invalid");
-            fieldEl.focus();
-        }
-    }
-
-    function validateForm() {
-        clearFormAlerts();
-        const codigo = dom.prodCodigo.value.trim();
-        const nome = dom.prodNome.value.trim();
-        const precoNum = parsePriceNumber(dom.prodPreco.value);
-        const imagem = dom.prodImagem.value.trim();
-
-        if (!codigo) {
-            showFormError("Informe o código/SKU do produto (ex: JD-027).", dom.prodCodigo);
-            return false;
-        }
-        if (!nome || nome.length < 3) {
-            showFormError("Informe o nome do produto (mínimo 3 caracteres).", dom.prodNome);
-            return false;
-        }
-        if (!precoNum || precoNum <= 0) {
-            showFormError("Informe um preço válido maior que zero (ex: 89,00 ou R$ 89,00).", dom.prodPreco);
-            return false;
-        }
-        if (!imagem) {
-            showFormError("Envie uma foto no conversor ou informe o caminho da imagem (ex: imagens/jd-027.webp).", dom.prodImagem);
-            return false;
-        }
-        return true;
+    function setSelectedStyleChip(val) {
+        dom.prodCategoria.value = val;
+        dom.styleChips.querySelectorAll("[data-style-value]").forEach((btn) => {
+            btn.classList.toggle("is-active", btn.getAttribute("data-style-value") === val);
+        });
+        updateLivePreviewAndCode();
     }
 
     function resetConverter() {
@@ -1045,121 +1092,165 @@
         converter.previewDataUrl = "";
         dom.imgUploadInput.value = "";
         dom.cropZoom.value = "1";
-        dom.cropZoomVal.textContent = "1.0×";
-        dom.cropOffsetX.value = "50";
-        dom.cropOffsetXVal.textContent = "50%";
-        dom.cropOffsetY.value = "50";
-        dom.cropOffsetYVal.textContent = "50%";
-        dom.cropPlaceholder.hidden = false;
+        dom.cropWorkspace.hidden = true;
+        dom.photoReadyPill.hidden = true;
         dom.converterStats.hidden = true;
         dom.converterErrorBox.hidden = true;
         dom.downloadWebpBtn.disabled = true;
         dom.downloadJpgBtn.disabled = true;
+        dom.uploadTriggerText.textContent = "Escolher foto do celular";
         const ctx = dom.cropCanvas.getContext("2d");
         ctx.clearRect(0, 0, dom.cropCanvas.width, dom.cropCanvas.height);
     }
 
-    function resetProductFormToNew() {
-        clearFormAlerts();
+    function resetWizardToNew() {
+        clearFormError();
         resetConverter();
+        state.wizardSaved = false;
         const nextId = getNextProductId();
-        const nextSku = formatSku(nextId);
         dom.prodEditId.value = "";
-        dom.formModeTitle.textContent = "Novo produto";
-        dom.saveProductBtn.textContent = "Salvar no rascunho";
-        dom.prodCodigo.value = nextSku;
+        dom.tabCadastrar.textContent = "Nova peça";
+        dom.step1Heading.textContent = "1. Escolha a foto da peça";
+        dom.step3Heading.textContent = "3. Tudo certo! Confira como ficou";
+        dom.step3Lead.textContent = "Se estiver bonito assim, toque em salvar para colocar na prévia da sua loja.";
+        dom.saveProductBtn.textContent = "Salvar peça na loja";
+        dom.step3PreSaveActions.hidden = false;
+        dom.step3SavedBox.hidden = true;
+
+        dom.prodCodigo.value = formatSku(nextId);
         dom.prodNome.value = "";
         dom.prodPreco.value = "";
-        dom.prodCategoria.value = "pingentes";
+        setSelectedStyleChip("pingentes");
         dom.prodDescricao.value = "";
         dom.prodImagem.value = "";
         delete dom.prodImagem.dataset.manualEdit;
         dom.prodDestaque.checked = false;
         dom.prodAtivo.checked = true;
-        updateLiveCodeSnippet();
+
+        setWizardStep(1);
     }
 
-    function loadProductIntoForm(productId, duplicate = false) {
+    function loadProductIntoWizard(productId, duplicate = false) {
         const p = getProductById(productId);
         if (!p) return;
-        clearFormAlerts();
+        clearFormError();
         resetConverter();
+        state.wizardSaved = false;
 
         if (duplicate) {
             const nextId = getNextProductId();
             dom.prodEditId.value = "";
-            dom.formModeTitle.textContent = `Duplicando ${p.codigo}`;
-            dom.saveProductBtn.textContent = "Salvar cópia no rascunho";
+            dom.tabCadastrar.textContent = "Duplicando peça";
             dom.prodCodigo.value = formatSku(nextId);
             dom.prodNome.value = `${p.nome} (Cópia)`;
+            dom.saveProductBtn.textContent = "Salvar cópia na loja";
         } else {
             dom.prodEditId.value = String(p.id);
-            dom.formModeTitle.textContent = `Editando ${p.codigo}`;
-            dom.saveProductBtn.textContent = "Atualizar no rascunho";
+            dom.tabCadastrar.textContent = "Editando peça";
             dom.prodCodigo.value = p.codigo;
             dom.prodNome.value = p.nome;
+            dom.saveProductBtn.textContent = "Salvar alterações";
         }
 
         dom.prodPreco.value = p.preco;
-        dom.prodCategoria.value = p.categoria;
+        setSelectedStyleChip(p.categoria);
         dom.prodDescricao.value = p.descricao || "";
         dom.prodImagem.value = p.imagemRaw || p.imagem;
         dom.prodImagem.dataset.manualEdit = "1";
         dom.prodDestaque.checked = Boolean(p.destaque);
         dom.prodAtivo.checked = p.ativo !== false;
 
+        dom.step1Heading.textContent = "1. Trocar foto (opcional)";
+        dom.uploadTriggerText.textContent = "Escolher nova foto do celular";
+        dom.step3PreSaveActions.hidden = false;
+        dom.step3SavedBox.hidden = true;
+
         switchManagerTab("cadastrar");
-        updateLiveCodeSnippet();
-        showToast(duplicate ? `Cópia preparada com SKU ${dom.prodCodigo.value}.` : `Editando ${p.nome}.`);
+        // For editing existing piece, go straight to Step 2 (Dados) so owner can tweak name/price in 1 tap!
+        setWizardStep(2);
+        showToast(duplicate ? "Cópia pronta para ajustar." : `Editando ${p.nome}.`);
     }
 
-    function handleSaveProduct(e) {
-        e.preventDefault();
-        if (!validateForm()) return;
+    function validateStep1() {
+        clearFormError();
+        const hasPhoto = Boolean(converter.sourceImg || dom.prodImagem.value.trim());
+        if (!hasPhoto) {
+            showFormError("Escolha uma foto do celular primeiro para continuar.");
+            return false;
+        }
+        return true;
+    }
 
-        // Normalize formatted price into input
-        const formattedPrice = formatPriceString(dom.prodPreco.value);
-        dom.prodPreco.value = formattedPrice;
+    function validateStep2() {
+        clearFormError();
+        const nome = dom.prodNome.value.trim();
+        const precoNum = parsePriceNumber(dom.prodPreco.value);
+        if (!nome || nome.length < 3) {
+            showFormError("Digite o nome da peça (ex: Colar Pérola Dourada).", dom.prodNome);
+            return false;
+        }
+        if (!precoNum || precoNum <= 0) {
+            showFormError("Digite um preço válido (ex: 89,00).", dom.prodPreco);
+            return false;
+        }
+        dom.prodPreco.value = formatPriceString(dom.prodPreco.value);
+        return true;
+    }
+
+    function handleSaveProduct() {
+        if (!validateStep1()) {
+            setWizardStep(1);
+            return;
+        }
+        if (!validateStep2()) {
+            setWizardStep(2);
+            return;
+        }
 
         const editId = Number(dom.prodEditId.value) || null;
         const cleanObj = buildDraftObjectFromForm();
         const normalized = normalizeProducts([
             {
                 ...cleanObj,
-                previewLocal: converter.previewDataUrl || (editId && getProductById(editId) ? getProductById(editId).previewLocal : "")
+                previewLocal:
+                    converter.previewDataUrl ||
+                    (editId && getProductById(editId) ? getProductById(editId).previewLocal : "")
             }
         ])[0];
 
         if (editId) {
             const idx = state.produtos.findIndex((p) => p.id === editId);
-            if (idx >= 0) {
-                state.produtos[idx] = normalized;
-            }
+            if (idx >= 0) state.produtos[idx] = normalized;
         } else {
             state.produtos.push(normalized);
             dom.prodEditId.value = String(normalized.id);
-            dom.formModeTitle.textContent = `Salvo: ${normalized.codigo}`;
-            dom.saveProductBtn.textContent = "Atualizar no rascunho";
         }
 
+        state.wizardSaved = true;
         saveDraftProducts();
         applyCampaign();
         renderCategoryTabs();
         renderCatalog();
         renderAdminProductList();
         renderStudioControls();
-        updateLiveCodeSnippet();
+        updateLivePreviewAndCode();
 
-        dom.formSuccessBox.textContent = `Produto ${normalized.codigo} (${normalized.nome}) salvo no rascunho! Agora clique em "Baixar produtos.json" para publicar no repositório.`;
-        dom.formSuccessBox.hidden = false;
-        showToast(`${normalized.codigo} salvo no rascunho!`);
+        // Transition Step 3 to crystal-clear saved success state
+        dom.step3PreSaveActions.hidden = true;
+        dom.step3SavedBox.hidden = false;
+        dom.step3Heading.textContent = "Pronto! Peça salva";
+        dom.step3Lead.textContent = "Veja os botões abaixo para baixar os arquivos prontos.";
+        dom.finishTitle.textContent = `✓ ${normalized.nome} salva!`;
+        dom.downloadReadyPhotoBtn.hidden = !(converter.webpBlob || converter.jpgBlob);
+        dom.stepPill3.classList.add("is-done");
+        showToast(`${normalized.nome} salva na prévia da loja!`);
     }
 
     function buildFullProdutosJsonString() {
-        const list = state.produtos.map(productToCleanJsonObject);
-        return JSON.stringify(list, null, 2) + "\n";
+        return JSON.stringify(state.produtos.map(productToCleanJsonObject), null, 2) + "\n";
     }
 
+    // Tab 2: Minhas Peças (with safe 2-tap delete confirmation)
     function renderAdminProductList() {
         const query = normalizeText(state.adminSearch.trim());
         const list = state.produtos.filter((p) => {
@@ -1170,41 +1261,43 @@
         dom.managerProdCount.textContent = String(state.produtos.length);
 
         if (!list.length) {
-            dom.adminProductList.innerHTML = `<div class="empty-state"><p class="empty-state-title">Nenhum produto encontrado</p></div>`;
+            dom.adminProductList.innerHTML = `<div class="empty-state"><p class="empty-state-title">Nenhuma peça encontrada</p></div>`;
             return;
         }
 
         dom.adminProductList.innerHTML = list
-            .map(
-                (p) => `
-                <div class="admin-product-row">
-                    <img src="${escapeHtml(getProductDisplayImg(p, true))}" alt="${escapeHtml(p.nome)}" class="admin-row-thumb" width="48" height="64" loading="lazy">
-                    <div class="admin-row-info">
-                        <div class="admin-row-top">
-                            <span class="admin-row-sku">${escapeHtml(p.codigo)}</span>
-                            ${p.destaque ? '<span class="admin-tag admin-tag--featured">Destaque</span>' : ""}
-                            ${p.ativo === false ? '<span class="admin-tag admin-tag--inactive">Oculto</span>' : '<span class="admin-tag">Ativo</span>'}
+            .map((p) => {
+                const confirming = state.pendingDeleteId === p.id;
+                return `
+                    <div class="admin-product-row">
+                        <img src="${escapeHtml(getProductDisplayImg(p, true))}" alt="${escapeHtml(p.nome)}" class="admin-row-thumb" width="54" height="72" loading="lazy">
+                        <div class="admin-row-info">
+                            <div class="admin-row-tags">
+                                ${p.destaque ? '<span class="admin-tag admin-tag--featured">Destaque</span>' : ""}
+                                ${p.ativo === false ? '<span class="admin-tag admin-tag--inactive">Oculta</span>' : '<span class="admin-tag">Na loja</span>'}
+                            </div>
+                            <p class="admin-row-name">${escapeHtml(p.nome)}</p>
+                            <p class="admin-row-price">${escapeHtml(p.preco)}</p>
                         </div>
-                        <p class="admin-row-name">${escapeHtml(p.nome)}</p>
-                        <p class="admin-row-price">${escapeHtml(p.preco)}</p>
+                        <div class="admin-row-actions">
+                            <button type="button" class="btn btn-outline btn-sm" data-admin-edit="${p.id}">Editar</button>
+                            <button type="button" class="btn btn-outline btn-sm" data-admin-dup="${p.id}">Duplicar</button>
+                            <button type="button" class="btn ${confirming ? "btn-danger" : "btn-danger-outline"} btn-sm" data-admin-del="${p.id}">
+                                ${confirming ? "Confirmar?" : "Excluir"}
+                            </button>
+                        </div>
                     </div>
-                    <div class="admin-row-actions">
-                        <button type="button" class="btn btn-outline btn-sm" data-admin-edit="${p.id}">Editar</button>
-                        <button type="button" class="btn btn-outline btn-sm" data-admin-dup="${p.id}">Duplicar</button>
-                        <button type="button" class="btn btn-danger-outline btn-sm" data-admin-del="${p.id}">Excluir</button>
-                    </div>
-                </div>
-            `
-            )
+                `;
+            })
             .join("");
     }
 
-    // 3:4 Image Converter (Client-Side Canvas -> WebP & JPG)
+    // Automatic 3:4 Image Converter (Runs immediately on photo selection)
     function drawCroppedToCanvas(targetCanvas, img, zoom, offXPercent, offYPercent) {
         const ctx = targetCanvas.getContext("2d");
         const cw = targetCanvas.width;
         const ch = targetCanvas.height;
-        const targetRatio = cw / ch; // 0.75 (3:4)
+        const targetRatio = cw / ch;
         const imgRatio = img.naturalWidth / img.naturalHeight;
 
         let baseSrcW, baseSrcH;
@@ -1223,7 +1316,7 @@
         const sx = maxX * (offXPercent / 100);
         const sy = maxY * (offYPercent / 100);
 
-        ctx.fillStyle = "#EDE8DF";
+        ctx.fillStyle = "#EAE4D8";
         ctx.fillRect(0, 0, cw, ch);
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = "high";
@@ -1231,9 +1324,7 @@
     }
 
     function canvasToBlobAsync(canvas, mime, quality) {
-        return new Promise((resolve) => {
-            canvas.toBlob((blob) => resolve(blob), mime, quality);
-        });
+        return new Promise((resolve) => canvas.toBlob((b) => resolve(b), mime, quality));
     }
 
     let convertDebounce = null;
@@ -1263,27 +1354,28 @@
         converter.webpBlob = webpBlob && webpBlob.type === "image/webp" ? webpBlob : null;
         converter.jpgBlob = jpgBlob;
         converter.preferredFormat = converter.webpBlob ? "webp" : "jpg";
-
-        // Lightweight local preview data URL (360x480) for instant catalog preview
         converter.previewDataUrl = dom.cropCanvas.toDataURL("image/jpeg", 0.78);
 
-        dom.statOrigSize.textContent = formatBytes(converter.originalSize);
-        dom.statWebpSize.textContent = converter.webpBlob ? formatBytes(converter.webpBlob.size) : "Indisponível";
-        dom.statJpgSize.textContent = converter.jpgBlob ? formatBytes(converter.jpgBlob.size) : "—";
+        const bestBlob = converter.webpBlob || converter.jpgBlob;
+        dom.photoReadyPill.textContent = `✓ Foto pronta e leve (${formatBytes(converter.originalSize)} → ${formatBytes(bestBlob ? bestBlob.size : 0)})`;
+        dom.photoReadyPill.hidden = false;
 
-        const fname = getSuggestedImageFilename(converter.preferredFormat);
-        dom.statTargetPath.textContent = `imagens/${fname}`;
+        // Technical stats inside Avançado
+        dom.statOrigSize.textContent = formatBytes(converter.originalSize);
+        dom.statWebpSize.textContent = converter.webpBlob ? formatBytes(converter.webpBlob.size) : "—";
+        dom.statJpgSize.textContent = converter.jpgBlob ? formatBytes(converter.jpgBlob.size) : "—";
         dom.converterStats.hidden = false;
         dom.downloadWebpBtn.disabled = !converter.webpBlob;
         dom.downloadJpgBtn.disabled = !converter.jpgBlob;
 
         delete dom.prodImagem.dataset.manualEdit;
-        dom.prodImagem.value = `imagens/${fname}`;
-        updateLiveCodeSnippet();
+        dom.prodImagem.value = `imagens/${getSuggestedImageFilename(converter.preferredFormat)}`;
+        updateLivePreviewAndCode();
     }
 
     function handleImageUpload(file) {
         if (!file) return;
+        clearFormError();
         dom.converterErrorBox.hidden = true;
         converter.originalSize = file.size;
 
@@ -1296,25 +1388,20 @@
             converter.offsetX = 50;
             converter.offsetY = 50;
             dom.cropZoom.value = "1";
-            dom.cropZoomVal.textContent = "1.0×";
-            dom.cropOffsetX.value = "50";
-            dom.cropOffsetXVal.textContent = "50%";
-            dom.cropOffsetY.value = "50";
-            dom.cropOffsetYVal.textContent = "50%";
-            dom.cropPlaceholder.hidden = true;
+            dom.cropWorkspace.hidden = false;
+            dom.uploadTriggerText.textContent = "Trocar foto";
             scheduleConversion();
-            showToast("Foto carregada e enquadrada em 3:4!");
         };
         img.onerror = () => {
             URL.revokeObjectURL(objectUrl);
             dom.converterErrorBox.textContent =
-                "Este navegador não conseguiu decodificar esse arquivo (alguns navegadores não abrem HEIC diretamente). Tente salvar como JPG/PNG na galeria ou usar Safari/iOS.";
+                "Não foi possível abrir esse formato de foto neste navegador. Tente enviar uma foto JPG ou PNG da galeria.";
             dom.converterErrorBox.hidden = false;
         };
         img.src = objectUrl;
     }
 
-    // Campaign Tab Controls
+    // Campaign Tab
     function renderStudioControls() {
         const presets = Object.values(state.campanhaConfig.presets || {});
         dom.studioPresetGrid.innerHTML = presets
@@ -1331,7 +1418,7 @@
             .join("");
 
         dom.studioFeaturedSelect.innerHTML = getActiveCatalogProducts()
-            .map((p) => `<option value="${p.id}">${escapeHtml(p.codigo)} — ${escapeHtml(p.nome)} (${escapeHtml(p.preco)})</option>`)
+            .map((p) => `<option value="${p.id}">${escapeHtml(p.nome)} (${escapeHtml(p.preco)})</option>`)
             .join("");
 
         syncStudioInputs();
@@ -1342,7 +1429,6 @@
         dom.studioTitle1.value = c.tituloLinha1 || "";
         dom.studioTitle2.value = c.tituloDestaque || "";
         dom.studioSubtitle.value = c.subtitulo || "";
-        dom.studioCta.value = c.ctaSecundario || "Pedir no WhatsApp";
         dom.studioClosing.value = c.fechamento || "";
 
         const color = (c.cores && c.cores.superficie) || "#7F8A59";
@@ -1366,7 +1452,7 @@
         return JSON.stringify(out, null, 2) + "\n";
     }
 
-    // Remote Fetch from lucasrodr07/ju-dahmer-cadastro with Identical Local Fallback
+    // Remote Sync with Silent Fallback
     async function fetchJsonWithTimeout(url) {
         const controller = new AbortController();
         const timer = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
@@ -1394,16 +1480,12 @@
                 fetchJsonWithTimeout(`${REMOTE_CADASTRO_BASE}campanha.json`)
             ]);
 
-            if (!Array.isArray(remoteProdutos) || remoteProdutos.length === 0) {
-                throw new Error("Invalid produtos.json");
-            }
+            if (!Array.isArray(remoteProdutos) || !remoteProdutos.length) throw new Error("Invalid produtos.json");
 
             state.dataSource = "remoto";
             state.config = remoteConfig;
             state.canonicalProdutos = normalizeProducts(remoteProdutos);
-            if (!state.hasDraft) {
-                state.produtos = cloneData(state.canonicalProdutos);
-            }
+            if (!state.hasDraft) state.produtos = cloneData(state.canonicalProdutos);
             state.campanhaConfig = remoteCampanha;
 
             const urlPreset = params.get("campanha");
@@ -1421,7 +1503,10 @@
             renderCatalog();
             syncFavoriteUI();
             syncManagerStatus();
-            if (!dom.prodEditId.value) resetProductFormToNew();
+            if (!dom.prodEditId.value && !converter.sourceImg) {
+                dom.prodCodigo.value = formatSku(getNextProductId());
+                updateLivePreviewAndCode();
+            }
         } catch {
             state.dataSource = "fallback";
             syncManagerStatus();
@@ -1537,20 +1622,40 @@
                 switchManagerTab(mgrTab.getAttribute("data-manager-tab"));
                 return;
             }
+            const stepBtn = e.target.closest("[data-wizard-step]");
+            if (stepBtn) {
+                const targetStep = Number(stepBtn.getAttribute("data-wizard-step"));
+                if (targetStep === 1) setWizardStep(1);
+                else if (targetStep === 2 && validateStep1()) setWizardStep(2);
+                else if (targetStep === 3 && validateStep1() && validateStep2()) setWizardStep(3);
+                return;
+            }
+            const styleChip = e.target.closest("[data-style-value]");
+            if (styleChip) {
+                setSelectedStyleChip(styleChip.getAttribute("data-style-value"));
+                return;
+            }
             const editBtn = e.target.closest("[data-admin-edit]");
             if (editBtn) {
-                loadProductIntoForm(Number(editBtn.getAttribute("data-admin-edit")), false);
+                loadProductIntoWizard(Number(editBtn.getAttribute("data-admin-edit")), false);
                 return;
             }
             const dupBtn = e.target.closest("[data-admin-dup]");
             if (dupBtn) {
-                loadProductIntoForm(Number(dupBtn.getAttribute("data-admin-dup")), true);
+                loadProductIntoWizard(Number(dupBtn.getAttribute("data-admin-dup")), true);
                 return;
             }
             const delBtn = e.target.closest("[data-admin-del]");
             if (delBtn) {
                 const delId = Number(delBtn.getAttribute("data-admin-del"));
+                if (state.pendingDeleteId !== delId) {
+                    state.pendingDeleteId = delId;
+                    renderAdminProductList();
+                    showToast("Toque novamente em Confirmar para excluir.");
+                    return;
+                }
                 const target = getProductById(delId);
+                state.pendingDeleteId = null;
                 if (!target) return;
                 state.produtos = state.produtos.filter((p) => p.id !== delId);
                 saveDraftProducts();
@@ -1558,7 +1663,7 @@
                 renderCategoryTabs();
                 renderCatalog();
                 renderAdminProductList();
-                showToast(`${target.codigo} removido do rascunho.`);
+                showToast(`${target.nome} excluído da prévia.`);
             }
         });
 
@@ -1599,87 +1704,92 @@
             showToast("Seleção limpa.");
         });
 
-        // Manager / Cadastrador Events
+        // Manager & Wizard Events
         dom.managerCloseBtn.addEventListener("click", () => closeOverlay(dom.managerBackdrop));
         dom.managerBackdrop.addEventListener("click", (e) => {
             if (e.target === dom.managerBackdrop) closeOverlay(dom.managerBackdrop);
         });
 
-        dom.productForm.addEventListener("submit", handleSaveProduct);
-        dom.newProductBtn.addEventListener("click", () => {
-            resetProductFormToNew();
-            showToast(`Novo produto preparado (${dom.prodCodigo.value}).`);
+        dom.step1NextBtn.addEventListener("click", () => {
+            if (validateStep1()) setWizardStep(2);
         });
+        dom.step2BackBtn.addEventListener("click", () => setWizardStep(1));
+        dom.step2NextBtn.addEventListener("click", () => {
+            if (validateStep2()) setWizardStep(3);
+        });
+        dom.step3BackBtn.addEventListener("click", () => setWizardStep(2));
+        dom.saveProductBtn.addEventListener("click", handleSaveProduct);
+
+        dom.newProductBtn.addEventListener("click", () => {
+            resetWizardToNew();
+            showToast("Pronto para cadastrar uma nova peça!");
+        });
+
+        dom.viewSavedInStoreBtn.addEventListener("click", () => {
+            closeOverlay(dom.managerBackdrop);
+            document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
+        });
+
         dom.listNewProductBtn.addEventListener("click", () => {
-            resetProductFormToNew();
+            resetWizardToNew();
             switchManagerTab("cadastrar");
         });
 
-        [dom.prodCodigo, dom.prodNome, dom.prodPreco, dom.prodCategoria, dom.prodDescricao, dom.prodDestaque, dom.prodAtivo].forEach((el) => {
-            el.addEventListener("input", updateLiveCodeSnippet);
-            el.addEventListener("change", updateLiveCodeSnippet);
+        // Live form updates
+        [dom.prodNome, dom.prodPreco, dom.prodDescricao, dom.prodDestaque, dom.prodAtivo, dom.prodCodigo].forEach((el) => {
+            el.addEventListener("input", updateLivePreviewAndCode);
+            el.addEventListener("change", updateLivePreviewAndCode);
         });
 
         dom.prodImagem.addEventListener("input", () => {
             dom.prodImagem.dataset.manualEdit = "1";
-            updateLiveCodeSnippet();
+            updateLivePreviewAndCode();
         });
 
         dom.prodPreco.addEventListener("blur", () => {
-            const formatted = formatPriceString(dom.prodPreco.value);
-            if (formatted) {
-                dom.prodPreco.value = formatted;
-                updateLiveCodeSnippet();
+            const f = formatPriceString(dom.prodPreco.value);
+            if (f) {
+                dom.prodPreco.value = f;
+                updateLivePreviewAndCode();
             }
         });
 
-        // Image Converter Events
+        // Photo Upload & Automatic 3:4 Converter
         dom.imgUploadInput.addEventListener("change", (e) => {
-            if (e.target.files && e.target.files[0]) {
-                handleImageUpload(e.target.files[0]);
-            }
+            if (e.target.files && e.target.files[0]) handleImageUpload(e.target.files[0]);
         });
 
-        const loadExistingBtn = document.getElementById("loadExistingToConverterBtn");
-        if (loadExistingBtn) {
-            loadExistingBtn.addEventListener("click", async () => {
-                const editId = Number(dom.prodEditId.value) || 1;
-                const prod = getProductById(editId) || state.produtos[0];
-                const srcUrl = prod ? getProductDisplayImg(prod, false) : "imagem 1.jfif";
-                try {
-                    const resp = await fetch(srcUrl);
-                    if (!resp.ok) throw new Error("fetch failed");
-                    const blob = await resp.blob();
-                    handleImageUpload(blob);
-                } catch {
-                    dom.converterErrorBox.textContent = "Não foi possível carregar essa imagem no conversor.";
-                    dom.converterErrorBox.hidden = false;
-                }
-            });
-        }
+        dom.loadExistingToConverterBtn.addEventListener("click", async () => {
+            const editId = Number(dom.prodEditId.value) || 1;
+            const prod = getProductById(editId) || state.produtos[0];
+            const srcUrl = prod ? getProductDisplayImg(prod, false) : "imagem 1.jfif";
+            try {
+                const resp = await fetch(srcUrl);
+                if (!resp.ok) throw new Error("fetch failed");
+                handleImageUpload(await resp.blob());
+            } catch {
+                dom.converterErrorBox.textContent = "Não foi possível carregar essa foto agora.";
+                dom.converterErrorBox.hidden = false;
+            }
+        });
 
         dom.cropZoom.addEventListener("input", () => {
             converter.zoom = parseFloat(dom.cropZoom.value) || 1;
-            dom.cropZoomVal.textContent = `${converter.zoom.toFixed(1)}×`;
             scheduleConversion();
         });
 
-        dom.cropOffsetX.addEventListener("input", () => {
-            converter.offsetX = Number(dom.cropOffsetX.value);
-            dom.cropOffsetXVal.textContent = `${converter.offsetX}%`;
-            scheduleConversion();
-        });
-
-        dom.cropOffsetY.addEventListener("input", () => {
-            converter.offsetY = Number(dom.cropOffsetY.value);
-            dom.cropOffsetYVal.textContent = `${converter.offsetY}%`;
+        dom.resetCropBtn.addEventListener("click", () => {
+            converter.zoom = 1;
+            converter.offsetX = 50;
+            converter.offsetY = 50;
+            dom.cropZoom.value = "1";
             scheduleConversion();
         });
 
         dom.cropSizeSelect.addEventListener("change", scheduleConversion);
         dom.cropQualitySelect.addEventListener("change", scheduleConversion);
 
-        // Pointer drag on 3:4 canvas
+        // Finger / Mouse Drag to Frame 3:4
         dom.cropCanvas.addEventListener("pointerdown", (e) => {
             if (!converter.sourceImg) return;
             converter.dragging = true;
@@ -1696,10 +1806,6 @@
             const dy = e.clientY - converter.dragStartY;
             converter.offsetX = Math.max(0, Math.min(100, Math.round(converter.dragInitOffX - dx * 0.45)));
             converter.offsetY = Math.max(0, Math.min(100, Math.round(converter.dragInitOffY - dy * 0.45)));
-            dom.cropOffsetX.value = String(converter.offsetX);
-            dom.cropOffsetXVal.textContent = `${converter.offsetX}%`;
-            dom.cropOffsetY.value = String(converter.offsetY);
-            dom.cropOffsetYVal.textContent = `${converter.offsetY}%`;
             scheduleConversion();
         });
 
@@ -1709,60 +1815,55 @@
         dom.cropCanvas.addEventListener("pointerup", endDrag);
         dom.cropCanvas.addEventListener("pointercancel", endDrag);
 
-        dom.downloadWebpBtn.addEventListener("click", () => {
+        // Downloads & Copies
+        const downloadWebp = () => {
             if (!converter.webpBlob) return;
             converter.preferredFormat = "webp";
             const fname = getSuggestedImageFilename("webp");
             dom.prodImagem.value = `imagens/${fname}`;
-            updateLiveCodeSnippet();
+            updateLivePreviewAndCode();
             downloadBlob(converter.webpBlob, fname);
-            showToast(`Imagem ${fname} baixada!`);
-        });
+            showToast(`Foto ${fname} baixada!`);
+        };
 
-        dom.downloadJpgBtn.addEventListener("click", () => {
+        const downloadJpg = () => {
             if (!converter.jpgBlob) return;
             converter.preferredFormat = "jpg";
             const fname = getSuggestedImageFilename("jpg");
             dom.prodImagem.value = `imagens/${fname}`;
-            updateLiveCodeSnippet();
+            updateLivePreviewAndCode();
             downloadBlob(converter.jpgBlob, fname);
-            showToast(`Imagem ${fname} baixada!`);
+            showToast(`Foto ${fname} baixada!`);
+        };
+
+        dom.downloadWebpBtn.addEventListener("click", downloadWebp);
+        dom.downloadJpgBtn.addEventListener("click", downloadJpg);
+        dom.downloadReadyPhotoBtn.addEventListener("click", () => {
+            if (converter.webpBlob) downloadWebp();
+            else if (converter.jpgBlob) downloadJpg();
         });
 
-        // Code Generator Buttons
+        const handleDownloadCatalog = () => {
+            downloadBlob(new Blob([buildFullProdutosJsonString()], { type: "application/json" }), "produtos.json");
+            showToast("Arquivo produtos.json baixado!");
+        };
+        dom.downloadProdutosJsonBtn.addEventListener("click", handleDownloadCatalog);
+        dom.listDownloadJsonBtn.addEventListener("click", handleDownloadCatalog);
+
         dom.copySnippetBtn.addEventListener("click", () => {
-            copyTextToClipboard(dom.codeSnippetOutput.textContent, `Código ${dom.codeSkuLabel.textContent} copiado!`);
+            copyTextToClipboard(dom.codeSnippetOutput.textContent, "Código JSON copiado!");
         });
 
         dom.copyProdutosJsonBtn.addEventListener("click", () => {
             copyTextToClipboard(buildFullProdutosJsonString(), "produtos.json completo copiado!");
         });
 
-        const handleDownloadProdutos = () => {
-            const blob = new Blob([buildFullProdutosJsonString()], { type: "application/json" });
-            downloadBlob(blob, "produtos.json");
-            showToast("Arquivo produtos.json baixado!");
-        };
-        dom.downloadProdutosJsonBtn.addEventListener("click", handleDownloadProdutos);
-        dom.listDownloadJsonBtn.addEventListener("click", handleDownloadProdutos);
-
-        dom.downloadConvertedImgBtn.addEventListener("click", () => {
-            if (converter.webpBlob) {
-                dom.downloadWebpBtn.click();
-            } else if (converter.jpgBlob) {
-                dom.downloadJpgBtn.click();
-            } else {
-                showToast("Envie uma foto no conversor acima para baixar a imagem convertida.");
-            }
-        });
-
-        // Product List Search
         dom.adminSearchInput.addEventListener("input", () => {
             state.adminSearch = dom.adminSearchInput.value;
             renderAdminProductList();
         });
 
-        // Campaign Customizer Events
+        // Campaign Tab Events
         dom.studioPresetGrid.addEventListener("click", (e) => {
             const btn = e.target.closest("[data-select-preset]");
             if (!btn) return;
@@ -1771,7 +1872,7 @@
             state.activeCampaignId = presetId;
             state.campaignOverrides = {};
             applyCampaign();
-            showToast(`Campanha ativa na prévia: ${state.campanhaConfig.presets[presetId].nome}`);
+            showToast(`Tema aplicado: ${state.campanhaConfig.presets[presetId].nome}`);
         });
 
         const bindOverride = (el, key) => {
@@ -1783,7 +1884,6 @@
         bindOverride(dom.studioTitle1, "tituloLinha1");
         bindOverride(dom.studioTitle2, "tituloDestaque");
         bindOverride(dom.studioSubtitle, "subtitulo");
-        bindOverride(dom.studioCta, "ctaSecundario");
         bindOverride(dom.studioClosing, "fechamento");
 
         dom.studioFeaturedSelect.addEventListener("change", () => {
@@ -1822,8 +1922,7 @@
         });
 
         dom.studioDownloadJsonBtn.addEventListener("click", () => {
-            const blob = new Blob([buildExportCampanhaJson()], { type: "application/json" });
-            downloadBlob(blob, "campanha.json");
+            downloadBlob(new Blob([buildExportCampanhaJson()], { type: "application/json" }), "campanha.json");
             showToast("Arquivo campanha.json baixado!");
         });
 
@@ -1831,7 +1930,7 @@
             state.activeCampaignId = state.campanhaConfig.campanhaAtiva || "dia-das-maes";
             state.campaignOverrides = cloneData(state.campanhaConfig.personalizacao || {});
             applyCampaign();
-            showToast("Campanha restaurada para o padrão do cadastro.");
+            showToast("Campanha restaurada para o padrão.");
         });
 
         // Keyboard
@@ -1860,7 +1959,6 @@
     function init() {
         const params = new URLSearchParams(window.location.search);
 
-        // Restore local draft if owner previously saved edits on this device
         const savedDraft = loadDraftProducts();
         if (savedDraft) {
             state.hasDraft = true;
@@ -1879,16 +1977,13 @@
         renderCategoryTabs();
         renderCatalog();
         syncFavoriteUI();
-        resetProductFormToNew();
+        resetWizardToNew();
         syncManagerStatus();
         bindEvents();
         checkHashDeepLink();
 
-        if (params.get("cadastro") === "1") {
-            openManager("cadastrar");
-        } else if (params.get("studio") === "1") {
-            openManager("campanha");
-        }
+        if (params.get("cadastro") === "1") openManager("cadastrar");
+        else if (params.get("studio") === "1") openManager("campanha");
 
         syncFromCadastroRepo();
     }

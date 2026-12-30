@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ju Dahmer Ateliê | Coleção Dia das Mães</title>
-    <meta name="description" content="Ju Dahmer Ateliê — Catálogo de colares artesanais com pedido direto pelo WhatsApp, área da loja com cadastrador, conversor de imagem 3:4 e gerador de código.">
+    <meta name="description" content="Ju Dahmer Ateliê — Colares artesanais feitos à mão com cordão trançado, nós escultóricos e acabamentos dourados. Conheça a coleção e peça pelo WhatsApp.">
     <meta name="theme-color" content="#7F8A59" id="themeColorMeta">
     <link rel="canonical" href="https://lucasrodr07.github.io/Teste-Ju-Dahmer/">
 
@@ -57,7 +57,6 @@
         <div class="container nav-inner">
             <ul class="nav-links">
                 <li><a href="#catalogo">Catálogo</a></li>
-                <li><button type="button" class="nav-link-btn" data-open-manager="campanha">Campanha</button></li>
                 <li><a href="#atendimento">Atendimento</a></li>
             </ul>
 
@@ -67,15 +66,15 @@
             </a>
 
             <div class="nav-actions">
-                <button type="button" class="nav-admin-btn" id="navCadastroBtn" data-open-manager="cadastrar" aria-label="Abrir cadastrador de produtos e área da loja">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <button type="button" class="nav-admin-btn" id="navCadastroBtn" data-open-manager="cadastrar" aria-label="Abrir área da loja para cadastrar peças">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path d="M12 5v14M5 12h14"/>
                     </svg>
                     <span class="nav-admin-short">Cadastrar</span>
-                    <span class="nav-admin-full">Cadastrar produto</span>
+                    <span class="nav-admin-full">Cadastrar peça</span>
                 </button>
                 <button type="button" class="nav-selection-btn" id="navSelectionBtn" aria-label="Abrir minha seleção de peças">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                         <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
                     </svg>
                     <span class="nav-selection-label">Seleção</span>
@@ -85,17 +84,22 @@
         </div>
     </nav>
 
-    <!-- Compact Editorial Campaign Banner — Keeps Catalog Visible Above the Fold -->
+    <!-- Aquamorphic Compact Campaign Banner (Catalog Immediately Visible Above Fold) -->
     <header class="campaign-banner" id="destaque">
+        <div class="aqua-orb aqua-orb--one" aria-hidden="true"></div>
+        <div class="aqua-orb aqua-orb--two" aria-hidden="true"></div>
+
         <div class="container campaign-inner">
             <div class="campaign-main">
                 <div class="campaign-brand-row">
-                    <picture>
-                        <source type="image/webp" srcset="assets/img/logo-mark.webp">
-                        <img src="logo.png" alt="Ju Dahmer Ateliê" class="campaign-monogram" width="64" height="65" fetchpriority="high">
-                    </picture>
+                    <div class="campaign-monogram-drop">
+                        <picture>
+                            <source type="image/webp" srcset="assets/img/logo-mark.webp">
+                            <img src="logo.png" alt="Ju Dahmer Ateliê" class="campaign-monogram" width="54" height="55" fetchpriority="high">
+                        </picture>
+                    </div>
                     <div class="campaign-text-col">
-                        <p class="campaign-eyebrow" id="heroEyebrow">Coleção Especial · 26 peças</p>
+                        <p class="campaign-eyebrow" id="heroEyebrow">Coleção Especial</p>
                         <h1 class="campaign-title">
                             <span id="heroTitleLine1">Coleção Especial:</span>
                             <em id="heroTitleEmphasis">Dia das Mães</em>
@@ -104,20 +108,18 @@
                     </div>
                 </div>
 
-                <div class="campaign-bar-actions">
+                <div class="campaign-actions">
                     <a href="https://wa.me/41988367660" target="_blank" rel="noopener noreferrer" class="btn btn-ivory" id="heroWaCta">
-                        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                             <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
                         </svg>
-                        <span id="heroSecondaryCtaLabel">Pedir no WhatsApp</span>
+                        <span id="heroSecondaryCtaLabel">Falar no WhatsApp</span>
                     </a>
-                    <button type="button" class="btn btn-dark-on-surface" id="heroCampaignBtn" data-open-manager="campanha">
-                        <span>Trocar campanha</span>
-                    </button>
+                    <span class="campaign-meta-pill" id="heroPricePill">26 peças · R$ 28–87</span>
                 </div>
             </div>
 
-            <div class="campaign-featured" aria-label="Peça em destaque da campanha">
+            <div class="campaign-featured" aria-label="Peça em destaque">
                 <button type="button" class="campaign-featured-photo-btn" id="heroStagePhotoBtn" aria-label="Ver peça em destaque">
                     <img src="assets/img/p1-480.webp" alt="Colar Flor de Pérola" class="campaign-featured-photo" id="heroStageImg" width="76" height="101">
                 </button>
@@ -131,37 +133,34 @@
         </div>
     </header>
 
-    <!-- Local Draft Notice (Shown Only When Owner Saves Draft Changes) -->
+    <!-- Local Draft Notice -->
     <div class="draft-banner" id="draftBanner" hidden>
         <div class="container draft-banner-inner">
-            <span id="draftBannerText">Rascunho local ativo neste aparelho — baixe o produtos.json no Cadastrador para publicar na loja.</span>
+            <span id="draftBannerText">Você tem alterações salvas neste aparelho.</span>
             <div class="draft-banner-actions">
-                <button type="button" class="btn btn-dark btn-sm" data-open-manager="cadastrar">Abrir cadastrador</button>
-                <button type="button" class="btn btn-outline btn-sm" id="discardDraftBannerBtn">Descartar rascunho</button>
+                <button type="button" class="btn btn-dark btn-sm" data-open-manager="cadastrar">Continuar cadastro</button>
+                <button type="button" class="btn btn-outline btn-sm" id="discardDraftBannerBtn">Voltar ao original</button>
             </div>
         </div>
     </div>
 
-    <!-- Main Catalog — Immediately Visible Above the Fold -->
+    <!-- Main Catalog -->
     <main id="catalogo" class="catalog-section">
         <div class="container">
             <div class="catalog-toolbar">
-                <div class="toolbar-top-row">
-                    <h2 class="catalog-heading">Catálogo</h2>
-                    <p class="catalog-count" id="catalogCount" aria-live="polite">26 peças</p>
+                <div class="category-wrap">
+                    <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Filtrar por estilo"></div>
                 </div>
-
-                <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Filtrar por categoria"></div>
 
                 <div class="toolbar-controls">
                     <div class="search-field">
-                        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
                         </svg>
-                        <label for="searchInput" class="sr-only">Buscar peça por nome ou código</label>
-                        <input type="search" id="searchInput" class="search-input" placeholder="Buscar por nome ou código (JD-008)..." autocomplete="off">
+                        <label for="searchInput" class="sr-only">Buscar colar</label>
+                        <input type="search" id="searchInput" class="search-input" placeholder="Buscar colar (pérola, nó, rubi)..." autocomplete="off">
                         <button type="button" id="searchClear" class="search-clear" aria-label="Limpar busca" hidden>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <path d="M18 6 6 18M6 6l12 12"/>
                             </svg>
                         </button>
@@ -169,20 +168,20 @@
 
                     <div class="toolbar-selects">
                         <div class="select-wrap">
-                            <label for="priceFilter" class="sr-only">Filtrar por valor</label>
+                            <label for="priceFilter" class="sr-only">Filtrar por preço</label>
                             <select id="priceFilter" class="toolbar-select">
-                                <option value="todos">Valores</option>
+                                <option value="todos">Preços</option>
                                 <option value="ate-45">Até R$ 45</option>
                                 <option value="46-70">R$ 46 a R$ 70</option>
                                 <option value="acima-70">Acima de R$ 70</option>
                             </select>
-                            <svg class="select-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <path d="m6 9 6 6 6-6"/>
                             </svg>
                         </div>
 
                         <div class="select-wrap">
-                            <label for="sortSelect" class="sr-only">Ordenar catálogo</label>
+                            <label for="sortSelect" class="sr-only">Ordenar peças</label>
                             <select id="sortSelect" class="toolbar-select">
                                 <option value="padrao">Ordenar</option>
                                 <option value="destaques">Destaques</option>
@@ -190,25 +189,30 @@
                                 <option value="maior-preco">Maior preço</option>
                                 <option value="az">Nome A – Z</option>
                             </select>
-                            <svg class="select-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <path d="m6 9 6 6 6-6"/>
                             </svg>
                         </div>
 
-                        <div class="grid-toggle" role="group" aria-label="Colunas no celular">
+                        <div class="grid-toggle" role="group" aria-label="Formato da grade">
                             <button type="button" id="gridTwoBtn" class="grid-toggle-btn is-active" aria-pressed="true" aria-label="Duas colunas">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                    <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
-                                    <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+                                    <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                                    <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
                                 </svg>
                             </button>
                             <button type="button" id="gridOneBtn" class="grid-toggle-btn" aria-pressed="false" aria-label="Uma coluna">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                    <rect x="3" y="4" width="18" height="7"/><rect x="3" y="14" width="18" height="7"/>
+                                    <rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/>
                                 </svg>
                             </button>
                         </div>
                     </div>
+                </div>
+
+                <div class="catalog-meta-line">
+                    <span id="catalogCount" aria-live="polite">26 peças disponíveis</span>
+                    <span>Toque na foto para ampliar</span>
                 </div>
             </div>
 
@@ -216,7 +220,7 @@
 
             <div class="empty-state" id="emptyState" hidden>
                 <p class="empty-state-title">Nenhuma peça encontrada</p>
-                <p class="empty-state-text">Limpe os filtros ou tente outro termo para ver toda a coleção.</p>
+                <p class="empty-state-text">Limpe a busca ou os filtros para ver toda a coleção.</p>
                 <button type="button" class="btn btn-dark" id="resetFiltersBtn">Ver todas as peças</button>
             </div>
         </div>
@@ -224,13 +228,13 @@
 
     <section class="editorial-band" id="atendimento" aria-labelledby="editorialQuote">
         <div class="container">
-            <div class="editorial-grid">
-                <div class="editorial-copy">
+            <div class="editorial-card">
+                <div>
                     <p class="section-eyebrow">Atendimento do Ateliê</p>
                     <h2 id="editorialQuote" class="editorial-quote">Feito para quem sempre cuidou de você.</h2>
                     <p class="editorial-sub" id="editorialSub">Peças artesanais em cordão trançado, nós escultóricos e acabamentos dourados, escolhidas com carinho para celebrar quem merece o melhor.</p>
                 </div>
-                <div class="editorial-cta-cell">
+                <div class="editorial-cta-col">
                     <span class="editorial-phone" id="editorialPhone">WhatsApp · (41) 98836-7660</span>
                     <a href="https://wa.me/41988367660" target="_blank" rel="noopener noreferrer" class="btn btn-dark" id="editorialWaBtn">
                         <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -244,6 +248,7 @@
     </section>
 
     <footer class="site-footer">
+        <div class="aqua-orb aqua-orb--two" aria-hidden="true"></div>
         <div class="container">
             <div class="footer-center">
                 <picture>
@@ -253,7 +258,7 @@
                 <div class="footer-rule" aria-hidden="true"></div>
                 <p class="footer-closing" id="footerClosing">Feliz Dia das Mães!</p>
                 <a href="https://wa.me/41988367660" target="_blank" rel="noopener noreferrer" class="footer-wa-btn" id="footerWaBtn">
-                    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                         <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
                     </svg>
                     <span id="footerWaLabel">WhatsApp · (41) 98836-7660</span>
@@ -263,20 +268,13 @@
             <div class="footer-bar">
                 <span id="footerCopyright">Ju Dahmer Ateliê · Coleção Dia das Mães</span>
                 <div class="footer-bar-right">
-                    <button type="button" class="footer-action-btn" data-open-manager="cadastrar">Área da loja / Cadastrador</button>
+                    <button type="button" class="footer-action-btn" data-open-manager="cadastrar">Área da loja</button>
                     <button type="button" class="footer-action-btn" data-open-manager="campanha">Personalizar campanha</button>
                     <a href="#topo" class="footer-top-link">Topo ↑</a>
                 </div>
             </div>
         </div>
     </footer>
-
-    <a href="https://wa.me/41988367660" target="_blank" rel="noopener noreferrer" class="whatsapp-float" id="floatWaBtn" aria-label="Falar com Ju Dahmer Ateliê pelo WhatsApp">
-        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
-        </svg>
-        <span class="whatsapp-float-label">WhatsApp</span>
-    </a>
 
     <!-- Product Detail Modal -->
     <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
@@ -300,7 +298,7 @@
                     </svg>
                 </button>
                 <button type="button" class="modal-zoom-btn" id="modalZoomBtn" aria-pressed="false">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/>
                     </svg>
                     <span>Ampliar</span>
@@ -309,9 +307,9 @@
 
             <div class="modal-content">
                 <div class="modal-meta">
-                    <span id="modalSku">JD-001</span>
-                    <span class="modal-dot" aria-hidden="true"></span>
                     <span id="modalCategory">Com pingente</span>
+                    <span class="modal-dot" aria-hidden="true"></span>
+                    <span id="modalSku">JD-001</span>
                 </div>
 
                 <h2 class="modal-title" id="modalTitle">Colar Flor de Pérola</h2>
@@ -321,12 +319,12 @@
                 <div class="modal-divider"></div>
 
                 <div>
-                    <label for="modalNoteInput" class="modal-note-label">Observação opcional para a mensagem</label>
+                    <label for="modalNoteInput" class="modal-note-label">Quer acrescentar um recado? (opcional)</label>
                     <input type="text" id="modalNoteInput" class="modal-note-input" placeholder="Ex: Para presente de Dia das Mães" maxlength="140">
                 </div>
 
                 <div class="modal-wa-preview">
-                    <strong>Mensagem que será enviada no WhatsApp</strong>
+                    <strong>Mensagem pronta para o WhatsApp</strong>
                     <span id="modalWaPreviewText">Olá, tudo bem? Tenho interesse no Colar Flor de Pérola</span>
                 </div>
 
@@ -339,10 +337,10 @@
                     </a>
 
                     <div class="modal-secondary-row">
-                        <button type="button" class="btn btn-outline" id="modalFavBtn" aria-pressed="false">
+                        <button type="button" class="btn btn-outline btn-sm" id="modalFavBtn" aria-pressed="false">
                             <span>Salvar peça</span>
                         </button>
-                        <button type="button" class="btn btn-outline" id="modalShareBtn">
+                        <button type="button" class="btn btn-outline btn-sm" id="modalShareBtn">
                             <span>Copiar link</span>
                         </button>
                     </div>
@@ -356,7 +354,7 @@
         <aside class="side-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
             <div class="drawer-header">
                 <h2 class="drawer-title" id="drawerTitle">Minha Seleção</h2>
-                <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Fechar minha seleção">
+                <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Fechar seleção">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                         <path d="M18 6 6 18M6 6l12 12"/>
                     </svg>
@@ -376,277 +374,346 @@
         </aside>
     </div>
 
-    <!-- Área da Loja: Cadastrador, Conversor de Imagem 3:4, Gerador de Código & Campanha -->
+    <!-- FRONT B: Radical Layman-Friendly Store Manager (1 Foto → 2 Dados → 3 Pronto) -->
     <div class="manager-backdrop" id="managerBackdrop" aria-hidden="true">
         <section class="manager-shell" role="dialog" aria-modal="true" aria-labelledby="managerTitle">
             <header class="manager-header">
-                <div class="manager-header-left">
-                    <h2 class="manager-title" id="managerTitle">Área da Loja · Cadastrador</h2>
-                    <div class="manager-status-line">
-                        <span class="status-pill" id="managerSourceTag">Remoto</span>
-                        <span id="managerSourceText">Conectado a ju-dahmer-cadastro</span>
-                        <span class="status-pill status-pill--draft" id="managerDraftPill" hidden>Rascunho salvo</span>
-                    </div>
+                <div>
+                    <h2 class="manager-title" id="managerTitle">Área da Loja</h2>
+                    <p class="manager-subtitle" id="managerSubtitle">Cadastre novas peças em 3 passos simples</p>
                 </div>
-                <button type="button" class="btn btn-outline btn-sm" id="managerCloseBtn">← Catálogo</button>
+                <button type="button" class="btn btn-outline btn-sm" id="managerCloseBtn">← Ver loja</button>
             </header>
 
-            <div class="manager-tabs" role="tablist" aria-label="Abas da Área da Loja">
-                <button type="button" class="manager-tab is-active" role="tab" aria-selected="true" data-manager-tab="cadastrar" id="tabCadastrar">Cadastrar / Editar</button>
-                <button type="button" class="manager-tab" role="tab" aria-selected="false" data-manager-tab="produtos" id="tabProdutos">Produtos (<span id="managerProdCount">26</span>)</button>
+            <div class="manager-tabs" role="tablist" aria-label="Seções da área da loja">
+                <button type="button" class="manager-tab is-active" role="tab" aria-selected="true" data-manager-tab="cadastrar" id="tabCadastrar">Nova peça</button>
+                <button type="button" class="manager-tab" role="tab" aria-selected="false" data-manager-tab="produtos" id="tabProdutos">Minhas peças (<span id="managerProdCount">26</span>)</button>
                 <button type="button" class="manager-tab" role="tab" aria-selected="false" data-manager-tab="campanha" id="tabCampanha">Campanha</button>
             </div>
 
             <div class="manager-body">
-                <!-- TAB 1: CADASTRADOR + CONVERSOR 3:4 + GERADOR DE CÓDIGO -->
+                <!-- TAB 1: GUIDED 3-STEP WIZARD -->
                 <div class="manager-panel" id="panelCadastrar" role="tabpanel" aria-labelledby="tabCadastrar">
-                    <div class="guide-box">
-                        <strong>Como publicar alterações no site (3 passos):</strong>
-                        <ol class="guide-steps">
-                            <li>Envie a foto abaixo, ajuste o corte 3:4 e clique em <strong>Baixar imagem</strong> para subir na pasta <code>imagens/</code>.</li>
-                            <li>Preencha nome e preço, depois clique em <strong>Salvar no rascunho</strong>.</li>
-                            <li>Clique em <strong>Baixar produtos.json</strong> (ou <strong>Copiar código</strong>) e atualize em <a href="https://github.com/lucasrodr07/ju-dahmer-cadastro" target="_blank" rel="noopener noreferrer" class="guide-link">lucasrodr07/ju-dahmer-cadastro</a> na branch <code>main</code>.</li>
-                        </ol>
-                    </div>
+                    <input type="hidden" id="prodEditId" value="">
 
-                    <div class="cadastrador-grid">
-                        <!-- Left Column: Product Form -->
-                        <div class="studio-card">
-                            <div class="studio-card-head">
-                                <h3 class="studio-card-title" id="formModeTitle">Novo produto</h3>
-                                <span class="sku-badge" id="formSkuBadge">JD-027</span>
+                    <nav class="wizard-stepper" aria-label="Etapas do cadastro">
+                        <button type="button" class="step-pill is-active" data-wizard-step="1" id="stepPill1">
+                            <span class="step-num">1</span>
+                            <span>Foto</span>
+                        </button>
+                        <button type="button" class="step-pill" data-wizard-step="2" id="stepPill2">
+                            <span class="step-num">2</span>
+                            <span>Dados</span>
+                        </button>
+                        <button type="button" class="step-pill" data-wizard-step="3" id="stepPill3">
+                            <span class="step-num">3</span>
+                            <span>Pronto</span>
+                        </button>
+                    </nav>
+
+                    <div class="form-alert form-alert--error" id="formErrorBox" role="alert" hidden style="margin-bottom: 12px;"></div>
+
+                    <!-- STEP 1: FOTO -->
+                    <div class="wizard-card" id="wizardStep1">
+                        <div>
+                            <h3 class="wizard-heading" id="step1Heading">1. Escolha a foto da peça</h3>
+                            <p class="wizard-lead">A foto já fica no tamanho certo e bem leve automaticamente.</p>
+                        </div>
+
+                        <label class="photo-dropzone">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                                <circle cx="12" cy="13" r="3"/>
+                            </svg>
+                            <span class="photo-dropzone-title" id="uploadTriggerText">Escolher foto do celular</span>
+                            <span class="photo-dropzone-sub">Toque aqui para abrir a galeria ou câmera</span>
+                            <input type="file" id="imgUploadInput" accept="image/*,.heic,.heif,.jfif">
+                        </label>
+
+                        <button type="button" class="btn btn-outline btn-sm" id="loadExistingToConverterBtn">Usar foto da loja para ajustar</button>
+
+                        <div class="form-alert form-alert--error" id="converterErrorBox" role="alert" hidden></div>
+
+                        <div class="crop-workspace" id="cropWorkspace" hidden>
+                            <div class="crop-preview-wrap" id="cropPreviewWrap">
+                                <canvas id="cropCanvas" class="crop-canvas" width="360" height="480" aria-label="Prévia da foto da peça"></canvas>
+                            </div>
+                            <p class="crop-hint">Arraste a foto com o dedo para centralizar a peça.</p>
+
+                            <div class="simple-zoom-row">
+                                <label for="cropZoom">Aproximar</label>
+                                <input type="range" id="cropZoom" min="1" max="2.5" step="0.05" value="1">
+                                <button type="button" class="btn btn-outline btn-sm" id="resetCropBtn">Centralizar</button>
                             </div>
 
-                            <div class="form-alert form-alert--error" id="formErrorBox" role="alert" hidden></div>
-                            <div class="form-alert form-alert--success" id="formSuccessBox" role="status" hidden></div>
+                            <div class="photo-ready-pill" id="photoReadyPill" hidden>
+                                <span>✓ Foto otimizada automaticamente</span>
+                            </div>
+                        </div>
 
-                            <form id="productForm" novalidate>
-                                <input type="hidden" id="prodEditId" value="">
+                        <div class="wizard-nav-bar">
+                            <button type="button" class="btn btn-dark" id="step1NextBtn">Continuar para dados →</button>
+                        </div>
+                    </div>
 
-                                <div class="form-row-2" style="margin-bottom: 10px;">
-                                    <div class="field-group">
-                                        <label for="prodCodigo" class="field-label">Código / SKU *</label>
-                                        <input type="text" id="prodCodigo" class="field-input" value="JD-027" maxlength="16" required>
-                                    </div>
-                                    <div class="field-group">
-                                        <label for="prodPreco" class="field-label">Preço (R$) *</label>
-                                        <input type="text" id="prodPreco" class="field-input" placeholder="Ex: R$ 89,00" inputmode="decimal" required>
-                                    </div>
+                    <!-- STEP 2: DADOS -->
+                    <div class="wizard-card" id="wizardStep2" hidden>
+                        <div>
+                            <h3 class="wizard-heading">2. Nome e preço da peça</h3>
+                            <p class="wizard-lead">Preencha como vai aparecer para suas clientes.</p>
+                        </div>
+
+                        <div class="step2-layout">
+                            <div style="display: flex; flex-direction: column; gap: 12px;">
+                                <div class="field-group">
+                                    <label for="prodNome" class="field-label">Nome da peça *</label>
+                                    <input type="text" id="prodNome" class="field-input" placeholder="Ex: Colar Pérola Dourada" maxlength="90">
                                 </div>
 
-                                <div class="field-group" style="margin-bottom: 10px;">
-                                    <label for="prodNome" class="field-label">Nome do produto *</label>
-                                    <input type="text" id="prodNome" class="field-input" placeholder="Ex: Colar Pérola Dourada" maxlength="90" required>
+                                <div class="field-group">
+                                    <label for="prodPreco" class="field-label">Preço (R$) *</label>
+                                    <input type="text" id="prodPreco" class="field-input" placeholder="Ex: 89,00" inputmode="decimal">
                                 </div>
 
-                                <div class="field-group" style="margin-bottom: 10px;">
-                                    <label for="prodCategoria" class="field-label">Categoria / Estilo</label>
-                                    <select id="prodCategoria" class="field-select">
+                                <div class="field-group">
+                                    <span class="field-label">Estilo da peça</span>
+                                    <div class="style-chips" id="styleChips" role="radiogroup" aria-label="Estilo da peça">
+                                        <button type="button" class="style-chip is-active" data-style-value="pingentes">Com pingente</button>
+                                        <button type="button" class="style-chip" data-style-value="nos-tramas">Nós & tramas</button>
+                                        <button type="button" class="style-chip" data-style-value="longos">Longos & gravatinha</button>
+                                    </div>
+                                    <select id="prodCategoria" class="sr-only" aria-hidden="true" tabindex="-1">
                                         <option value="pingentes">Com pingente</option>
                                         <option value="nos-tramas">Nós & tramas</option>
                                         <option value="longos">Longos & gravatinha</option>
                                     </select>
                                 </div>
 
-                                <div class="field-group" style="margin-bottom: 10px;">
-                                    <label for="prodDescricao" class="field-label">Descrição (opcional)</label>
-                                    <textarea id="prodDescricao" class="field-textarea" placeholder="Detalhes do cordão, pingente ou acabamento..." maxlength="240"></textarea>
+                                <div class="field-group">
+                                    <label for="prodDescricao" class="field-label">Descrição curta (opcional)</label>
+                                    <textarea id="prodDescricao" class="field-textarea" placeholder="Ex: Cordão trançado com detalhe dourado..." maxlength="240"></textarea>
                                 </div>
 
-                                <div class="field-group" style="margin-bottom: 10px;">
-                                    <label for="prodImagem" class="field-label">Caminho da imagem no cadastro *</label>
-                                    <input type="text" id="prodImagem" class="field-input" placeholder="imagens/jd-027-colar.webp" required>
-                                </div>
-
-                                <div class="checkbox-row">
-                                    <label class="checkbox-label">
+                                <div class="switch-list">
+                                    <label class="switch-row">
+                                        <div>
+                                            <strong>Destacar na loja</strong>
+                                            <span>Exibe o selo de destaque neste colar</span>
+                                        </div>
                                         <input type="checkbox" id="prodDestaque">
-                                        <span>Peça em destaque</span>
                                     </label>
-                                    <label class="checkbox-label">
+                                    <label class="switch-row">
+                                        <div>
+                                            <strong>Mostrar na loja</strong>
+                                            <span>Desmarque se quiser esconder temporariamente</span>
+                                        </div>
                                         <input type="checkbox" id="prodAtivo" checked>
-                                        <span>Ativo no catálogo</span>
                                     </label>
-                                </div>
-
-                                <div class="form-actions" style="margin-top: 8px;">
-                                    <button type="submit" class="btn btn-dark" id="saveProductBtn">Salvar no rascunho</button>
-                                    <button type="button" class="btn btn-outline" id="newProductBtn">Novo produto</button>
-                                </div>
-                            </form>
-                        </div>
-
-                        <!-- Right Column: 3:4 Image Converter + JSON Code Generator -->
-                        <div style="display: flex; flex-direction: column; gap: 16px;">
-                            <div class="studio-card">
-                                <div class="studio-card-head">
-                                    <h3 class="studio-card-title">Conversor de imagem (3:4)</h3>
-                                    <span class="sku-badge">WebP + JPG</span>
-                                </div>
-
-                                <label class="upload-trigger">
-                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
-                                    </svg>
-                                    <span>Enviar foto (JPG, PNG, WebP, HEIC)</span>
-                                    <input type="file" id="imgUploadInput" accept="image/*,.heic,.heif,.jfif">
-                                </label>
-                                <button type="button" class="btn btn-outline btn-sm" id="loadExistingToConverterBtn">Re-enquadrar foto da peça no conversor</button>
-
-                                <div class="form-alert form-alert--error" id="converterErrorBox" role="alert" hidden></div>
-
-                                <div class="converter-stage">
-                                    <div class="crop-preview-wrap" id="cropPreviewWrap">
-                                        <canvas id="cropCanvas" class="crop-canvas" width="360" height="480" aria-label="Prévia do enquadramento 3 para 4"></canvas>
-                                        <div class="crop-placeholder" id="cropPlaceholder">
-                                            <span>Envie uma foto para recortar em 3:4 e converter para WebP e JPG.</span>
-                                        </div>
-                                    </div>
-
-                                    <div class="converter-controls">
-                                        <div class="slider-group">
-                                            <div class="slider-head">
-                                                <label for="cropZoom">Zoom</label>
-                                                <span id="cropZoomVal">1.0×</span>
-                                            </div>
-                                            <input type="range" id="cropZoom" min="1" max="2.5" step="0.05" value="1">
-                                        </div>
-
-                                        <div class="slider-group">
-                                            <div class="slider-head">
-                                                <label for="cropOffsetX">Enquadrar horizontal</label>
-                                                <span id="cropOffsetXVal">50%</span>
-                                            </div>
-                                            <input type="range" id="cropOffsetX" min="0" max="100" step="1" value="50">
-                                        </div>
-
-                                        <div class="slider-group">
-                                            <div class="slider-head">
-                                                <label for="cropOffsetY">Enquadrar vertical</label>
-                                                <span id="cropOffsetYVal">50%</span>
-                                            </div>
-                                            <input type="range" id="cropOffsetY" min="0" max="100" step="1" value="50">
-                                        </div>
-
-                                        <div class="form-row-2">
-                                            <div class="field-group">
-                                                <label for="cropSizeSelect" class="field-label">Tamanho</label>
-                                                <select id="cropSizeSelect" class="field-select">
-                                                    <option value="900">900×1200</option>
-                                                    <option value="1200">1200×1600</option>
-                                                    <option value="600">600×800</option>
-                                                </select>
-                                            </div>
-                                            <div class="field-group">
-                                                <label for="cropQualitySelect" class="field-label">Qualidade</label>
-                                                <select id="cropQualitySelect" class="field-select">
-                                                    <option value="0.82">82% (Ideal)</option>
-                                                    <option value="0.90">90% (Alta)</option>
-                                                    <option value="0.72">72% (Leve)</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="converter-stats" id="converterStats" hidden>
-                                    <div>Original: <strong id="statOrigSize">—</strong> · WebP: <strong id="statWebpSize">—</strong> · JPG: <strong id="statJpgSize">—</strong></div>
-                                    <div class="converter-filename" id="statTargetPath">imagens/jd-027.webp</div>
-                                </div>
-
-                                <div class="converter-downloads">
-                                    <button type="button" class="btn btn-dark btn-sm" id="downloadWebpBtn" disabled>Baixar WebP</button>
-                                    <button type="button" class="btn btn-outline btn-sm" id="downloadJpgBtn" disabled>Baixar JPG</button>
                                 </div>
                             </div>
 
-                            <!-- JSON Code Generator Card -->
-                            <div class="studio-card">
-                                <div class="studio-card-head">
-                                    <h3 class="studio-card-title">Código pronto (JSON)</h3>
-                                    <span class="sku-badge" id="codeSkuLabel">JD-027</span>
+                            <!-- Live Mini Card Preview -->
+                            <div class="live-preview-box">
+                                <span class="live-preview-label">Prévia ao vivo na loja</span>
+                                <div class="preview-card-mock">
+                                    <div class="preview-card-media">
+                                        <img id="livePreviewImg2" src="assets/img/p1-480.webp" alt="Prévia da peça">
+                                        <span class="card-drop-badge" id="livePreviewBadge2" hidden>Destaque</span>
+                                    </div>
+                                    <div class="preview-card-body">
+                                        <p class="preview-card-name" id="livePreviewName2">Nome da peça</p>
+                                        <p class="preview-card-price" id="livePreviewPrice2">R$ 0,00</p>
+                                        <div class="preview-card-wa">Pedir no WhatsApp</div>
+                                    </div>
                                 </div>
+                            </div>
+                        </div>
 
-                                <pre class="code-output-box" id="codeSnippetOutput"></pre>
+                        <div class="wizard-nav-bar">
+                            <button type="button" class="btn btn-outline" id="step2BackBtn">← Voltar à foto</button>
+                            <button type="button" class="btn btn-dark" id="step2NextBtn">Revisar e salvar →</button>
+                        </div>
+                    </div>
 
-                                <div class="code-actions-grid">
-                                    <button type="button" class="btn btn-dark btn-sm" id="copySnippetBtn">Copiar código</button>
-                                    <button type="button" class="btn btn-dark btn-sm" id="downloadProdutosJsonBtn">Baixar produtos.json</button>
-                                    <button type="button" class="btn btn-outline btn-sm" id="copyProdutosJsonBtn">Copiar produtos.json</button>
-                                    <button type="button" class="btn btn-outline btn-sm" id="downloadConvertedImgBtn">Baixar imagem</button>
+                    <!-- STEP 3: PRONTO -->
+                    <div class="wizard-card" id="wizardStep3" hidden>
+                        <div>
+                            <h3 class="wizard-heading" id="step3Heading">3. Tudo certo! Confira como ficou</h3>
+                            <p class="wizard-lead" id="step3Lead">Se estiver bonito assim, toque em salvar para colocar na prévia da sua loja.</p>
+                        </div>
+
+                        <div class="live-preview-box">
+                            <div class="preview-card-mock">
+                                <div class="preview-card-media">
+                                    <img id="livePreviewImg3" src="assets/img/p1-480.webp" alt="Prévia final da peça">
+                                    <span class="card-drop-badge" id="livePreviewBadge3" hidden>Destaque</span>
                                 </div>
+                                <div class="preview-card-body">
+                                    <p class="preview-card-name" id="livePreviewName3">Nome da peça</p>
+                                    <p class="preview-card-price" id="livePreviewPrice3">R$ 0,00</p>
+                                    <p class="card-desc" id="livePreviewDesc3" hidden></p>
+                                    <div class="preview-card-wa">Pedir no WhatsApp</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Before Save CTA -->
+                        <div class="wizard-nav-bar" id="step3PreSaveActions">
+                            <button type="button" class="btn btn-outline" id="step3BackBtn">← Ajustar dados</button>
+                            <button type="button" class="btn btn-dark" id="saveProductBtn">Salvar peça na loja</button>
+                        </div>
+
+                        <!-- After Save Clear Next Steps -->
+                        <div class="finish-box" id="step3SavedBox" hidden>
+                            <p class="finish-title" id="finishTitle">✓ Peça salva neste aparelho!</p>
+                            <p class="finish-explain">Ela já aparece na prévia da loja aqui no seu celular. Para publicar para todas as clientes, baixe os arquivos abaixo e envie no painel do site:</p>
+                            <div class="finish-downloads">
+                                <button type="button" class="btn btn-dark" id="downloadReadyPhotoBtn">1. Baixar foto pronta</button>
+                                <button type="button" class="btn btn-dark" id="downloadProdutosJsonBtn">2. Baixar catálogo atualizado</button>
+                            </div>
+                            <div class="wizard-nav-bar">
+                                <button type="button" class="btn btn-outline btn-sm" id="viewSavedInStoreBtn">Ver peça na loja</button>
+                                <button type="button" class="btn btn-outline btn-sm" id="newProductBtn">Cadastrar outra peça</button>
                             </div>
                         </div>
                     </div>
+
+                    <!-- COLLAPSIBLE AVANÇADO (Hidden by default — keeps SKU, JSON, repo & fine controls intact) -->
+                    <details class="advanced-box" id="advancedDetails">
+                        <summary class="advanced-summary">
+                            <span>Avançado (código, SKU, formatos de imagem e arquivos)</span>
+                            <span>▾</span>
+                        </summary>
+                        <div class="advanced-content">
+                            <div class="adv-status-row">
+                                <span id="managerSourceText">Conectado a ju-dahmer-cadastro</span>
+                                <span class="status-pill" id="managerSourceTag">Remoto</span>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="field-group">
+                                    <label for="prodCodigo" class="field-label">Código / SKU</label>
+                                    <input type="text" id="prodCodigo" class="field-input" value="JD-027" maxlength="16">
+                                </div>
+                                <div class="field-group">
+                                    <label for="prodImagem" class="field-label">Caminho da imagem</label>
+                                    <input type="text" id="prodImagem" class="field-input" placeholder="imagens/jd-027.webp">
+                                </div>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="field-group">
+                                    <label for="cropSizeSelect" class="field-label">Resolução 3:4</label>
+                                    <select id="cropSizeSelect" class="field-select">
+                                        <option value="900">900×1200 (Ideal)</option>
+                                        <option value="1200">1200×1600 (Alta)</option>
+                                        <option value="600">600×800 (Leve)</option>
+                                    </select>
+                                </div>
+                                <div class="field-group">
+                                    <label for="cropQualitySelect" class="field-label">Qualidade</label>
+                                    <select id="cropQualitySelect" class="field-select">
+                                        <option value="0.82">82% (Ideal)</option>
+                                        <option value="0.90">90% (Alta)</option>
+                                        <option value="0.72">72% (Leve)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div id="converterStats" class="adv-status-row" hidden>
+                                <span>Original: <strong id="statOrigSize">—</strong> · WebP: <strong id="statWebpSize">—</strong> · JPG: <strong id="statJpgSize">—</strong></span>
+                            </div>
+
+                            <div class="code-actions-grid">
+                                <button type="button" class="btn btn-outline btn-sm" id="downloadWebpBtn" disabled>Baixar WebP</button>
+                                <button type="button" class="btn btn-outline btn-sm" id="downloadJpgBtn" disabled>Baixar JPG</button>
+                            </div>
+
+                            <pre class="code-output-box" id="codeSnippetOutput"></pre>
+
+                            <div class="code-actions-grid">
+                                <button type="button" class="btn btn-dark btn-sm" id="copySnippetBtn">Copiar código JSON</button>
+                                <button type="button" class="btn btn-outline btn-sm" id="copyProdutosJsonBtn">Copiar produtos.json</button>
+                            </div>
+
+                            <p style="font-size: 0.76rem; color: var(--ink-muted);">
+                                Publicação: suba a foto em <code>imagens/</code> e atualize <code>produtos.json</code> na branch <code>main</code> de <a href="https://github.com/lucasrodr07/ju-dahmer-cadastro" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; font-weight: 600;">lucasrodr07/ju-dahmer-cadastro</a>.
+                            </p>
+                        </div>
+                    </details>
                 </div>
 
-                <!-- TAB 2: PRODUCT LIST (EDIT / DUPLICATE / DELETE) -->
+                <!-- TAB 2: MINHAS PEÇAS -->
                 <div class="manager-panel" id="panelProdutos" role="tabpanel" aria-labelledby="tabProdutos" hidden>
                     <div class="list-toolbar">
-                        <label for="adminSearchInput" class="sr-only">Filtrar produtos cadastrados</label>
-                        <input type="search" id="adminSearchInput" class="field-input" placeholder="Buscar por nome ou código (ex: JD-008)...">
-                        <button type="button" class="btn btn-dark btn-sm" id="listNewProductBtn">+ Novo produto</button>
-                        <button type="button" class="btn btn-outline btn-sm" id="listDownloadJsonBtn">Baixar produtos.json</button>
-                        <button type="button" class="btn btn-danger-outline btn-sm" id="listDiscardDraftBtn" hidden>Descartar rascunho</button>
+                        <label for="adminSearchInput" class="sr-only">Procurar peça</label>
+                        <input type="search" id="adminSearchInput" class="field-input" placeholder="Procurar peça por nome...">
+                        <button type="button" class="btn btn-dark btn-sm" id="listNewProductBtn">+ Nova peça</button>
+                        <button type="button" class="btn btn-outline btn-sm" id="listDownloadJsonBtn">Baixar catálogo</button>
+                        <button type="button" class="btn btn-danger-outline btn-sm" id="listDiscardDraftBtn" hidden>Voltar ao original</button>
                     </div>
                     <div class="admin-product-list" id="adminProductList"></div>
                 </div>
 
-                <!-- TAB 3: CAMPAIGN CUSTOMIZER (6 PRESETS) -->
+                <!-- TAB 3: CAMPANHA -->
                 <div class="manager-panel" id="panelCampanha" role="tabpanel" aria-labelledby="tabCampanha" hidden>
-                    <div class="cadastrador-grid">
-                        <div class="studio-card">
-                            <div class="studio-card-head">
-                                <h3 class="studio-card-title">Presets de campanha</h3>
-                                <span class="sku-badge">6 prontos</span>
-                            </div>
-                            <div class="preset-grid" id="studioPresetGrid"></div>
+                    <div class="wizard-card">
+                        <div>
+                            <h3 class="wizard-heading">Escolha o tema da loja</h3>
+                            <p class="wizard-lead">Toque em uma data para testar na hora como a loja fica.</p>
+                        </div>
 
+                        <div class="preset-grid" id="studioPresetGrid"></div>
+
+                        <div class="form-row-2">
                             <div class="field-group">
-                                <label for="studioFeaturedSelect" class="field-label">Peça principal em destaque</label>
+                                <label for="studioTitle1" class="field-label">Título (parte 1)</label>
+                                <input type="text" id="studioTitle1" class="field-input">
+                            </div>
+                            <div class="field-group">
+                                <label for="studioTitle2" class="field-label">Destaque do título</label>
+                                <input type="text" id="studioTitle2" class="field-input">
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="studioSubtitle" class="field-label">Frase abaixo do título</label>
+                            <input type="text" id="studioSubtitle" class="field-input">
+                        </div>
+
+                        <div class="form-row-2">
+                            <div class="field-group">
+                                <label for="studioFeaturedSelect" class="field-label">Peça principal</label>
                                 <select id="studioFeaturedSelect" class="field-select"></select>
                             </div>
-
                             <div class="field-group">
-                                <label for="studioColorPicker" class="field-label">Cor sólida da campanha</label>
+                                <label for="studioColorPicker" class="field-label">Cor da campanha</label>
                                 <div class="studio-color-row">
                                     <input type="color" id="studioColorPicker" class="studio-color-input" aria-label="Cor principal">
-                                    <input type="text" id="studioColorHex" class="field-input" maxlength="7" aria-label="Hexadecimal da cor">
+                                    <input type="text" id="studioColorHex" class="field-input" maxlength="7" aria-label="Código da cor">
                                 </div>
                             </div>
                         </div>
 
-                        <div class="studio-card">
-                            <div class="studio-card-head">
-                                <h3 class="studio-card-title">Textos da campanha</h3>
-                            </div>
-                            <div class="field-group">
-                                <label for="studioTitle1" class="field-label">Título (linha 1)</label>
-                                <input type="text" id="studioTitle1" class="field-input">
-                            </div>
-                            <div class="field-group">
-                                <label for="studioTitle2" class="field-label">Título em destaque</label>
-                                <input type="text" id="studioTitle2" class="field-input">
-                            </div>
-                            <div class="field-group">
-                                <label for="studioSubtitle" class="field-label">Subtítulo</label>
-                                <input type="text" id="studioSubtitle" class="field-input">
-                            </div>
-                            <div class="field-group">
-                                <label for="studioCta" class="field-label">Chamada do botão</label>
-                                <input type="text" id="studioCta" class="field-input">
-                            </div>
-                            <div class="field-group">
-                                <label for="studioClosing" class="field-label">Frase de fechamento</label>
-                                <input type="text" id="studioClosing" class="field-input">
-                            </div>
-
-                            <div class="code-actions-grid" style="margin-top: 6px;">
-                                <button type="button" class="btn btn-dark btn-sm" id="studioCopyJsonBtn">Copiar campanha.json</button>
-                                <button type="button" class="btn btn-outline btn-sm" id="studioDownloadJsonBtn">Baixar campanha.json</button>
-                            </div>
-                            <button type="button" class="drawer-text-btn" id="studioResetBtn">Restaurar campanha do cadastro</button>
+                        <div class="field-group">
+                            <label for="studioClosing" class="field-label">Frase no rodapé</label>
+                            <input type="text" id="studioClosing" class="field-input">
                         </div>
+
+                        <div class="wizard-nav-bar">
+                            <button type="button" class="btn btn-dark" id="studioDownloadJsonBtn">Baixar arquivo da campanha</button>
+                            <button type="button" class="btn btn-outline" id="studioResetBtn">Voltar ao padrão</button>
+                        </div>
+
+                        <details class="advanced-box" style="margin-top: 4px;">
+                            <summary class="advanced-summary">
+                                <span>Avançado (copiar campanha.json)</span>
+                                <span>▾</span>
+                            </summary>
+                            <div class="advanced-content">
+                                <button type="button" class="btn btn-outline btn-sm" id="studioCopyJsonBtn">Copiar campanha.json</button>
+                            </div>
+                        </details>
                     </div>
                 </div>
             </div>
