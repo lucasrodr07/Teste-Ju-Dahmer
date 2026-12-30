@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ju Dahmer Ateliê | Coleção Dia das Mães</title>
-    <meta name="description" content="Ju Dahmer Ateliê — Coleção Especial: Dia das Mães. Amor que inspira. Presente que eterniza. 26 colares artesanais com pedido direto pelo WhatsApp.">
-    <meta name="theme-color" content="#7f8a59">
+    <meta name="description" content="Ju Dahmer Ateliê — Colares artesanais em cordão trançado, nós escultóricos e acabamentos dourados. Conheça a coleção e peça diretamente pelo WhatsApp.">
+    <meta name="theme-color" content="#7F8A59" id="themeColorMeta">
     <link rel="canonical" href="https://lucasrodr07.github.io/Teste-Ju-Dahmer/">
 
     <!-- Open Graph / Social -->
@@ -13,7 +13,7 @@
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="Ju Dahmer Ateliê">
     <meta property="og:title" content="Ju Dahmer Ateliê | Coleção Especial: Dia das Mães">
-    <meta property="og:description" content="Amor que inspira. Presente que eterniza. Conheça os 26 colares da Coleção Dia das Mães e faça seu pedido direto pelo WhatsApp.">
+    <meta property="og:description" content="Amor que inspira. Presente que eterniza. Conheça os 26 colares artesanais do Ju Dahmer Ateliê com pedido direto pelo WhatsApp.">
     <meta property="og:url" content="https://lucasrodr07.github.io/Teste-Ju-Dahmer/">
     <meta property="og:image" content="https://lucasrodr07.github.io/Teste-Ju-Dahmer/assets/img/og-cover.jpg">
     <meta property="og:image:width" content="1200">
@@ -39,7 +39,7 @@
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "Ju Dahmer Ateliê | Coleção Especial: Dia das Mães",
-        "description": "Amor que inspira. Presente que eterniza. Coleção Especial Dia das Mães do Ju Dahmer Ateliê.",
+        "description": "Amor que inspira. Presente que eterniza. Colares artesanais do Ju Dahmer Ateliê.",
         "url": "https://lucasrodr07.github.io/Teste-Ju-Dahmer/",
         "inLanguage": "pt-BR",
         "publisher": {
@@ -54,253 +54,242 @@
     <a href="#catalogo" class="skip-link">Pular para o catálogo</a>
 
     <nav class="site-nav" id="siteNav" aria-label="Navegação principal">
-        <div class="nav-inner">
-            <a href="#topo" class="nav-brand" aria-label="Ju Dahmer Ateliê — Início">
-                <span class="nav-brand-name">Ju Dahmer</span>
-                <span class="nav-brand-sub">Ateliê</span>
-            </a>
-
+        <div class="container nav-inner">
             <ul class="nav-links">
-                <li><a href="#destaques">Destaques</a></li>
                 <li><a href="#catalogo">Catálogo</a></li>
+                <li><a href="#destaque">Curadoria</a></li>
                 <li><a href="#atendimento">Atendimento</a></li>
             </ul>
 
+            <a href="#topo" class="nav-brand" aria-label="Ju Dahmer Ateliê — Início">
+                <span class="nav-brand-name" id="navBrandName">Ju Dahmer</span>
+                <span class="nav-brand-sub" id="navBrandSub">Ateliê</span>
+            </a>
+
             <div class="nav-actions">
-                <button type="button" class="nav-icon-btn" id="navSearchBtn" aria-label="Buscar no catálogo">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <button type="button" class="nav-btn" id="navSearchBtn" aria-label="Buscar no catálogo">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="11" cy="11" r="8"/>
                         <path d="m21 21-4.3-4.3"/>
                     </svg>
                     <span class="sr-only">Buscar</span>
                 </button>
-                <button type="button" class="nav-icon-btn nav-selection-btn" id="navSelectionBtn" aria-label="Abrir minha seleção de peças">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <button type="button" class="nav-btn" id="navSelectionBtn" aria-label="Abrir minha seleção de peças">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
                     </svg>
                     <span class="nav-selection-label">Seleção</span>
-                    <span class="selection-badge is-empty" id="selectionBadge">0</span>
+                    <span class="selection-count is-empty" id="selectionBadge">0</span>
                 </button>
             </div>
         </div>
     </nav>
 
-    <header class="hero" id="destaques">
-        <div class="hero-inner">
-            <div class="hero-editorial">
-                <div class="hero-logo-wrap">
-                    <picture>
-                        <source type="image/webp" srcset="assets/img/logo-mark.webp">
-                        <img src="logo.png" alt="Ju Dahmer Ateliê" class="hero-logo" width="411" height="420" fetchpriority="high">
-                    </picture>
-                </div>
-                <div class="hero-rule" aria-hidden="true"></div>
-                <p class="hero-eyebrow">Edição Especial · 26 Peças</p>
-                <h1 class="hero-title">Coleção Especial:<br><em>Dia das Mães</em></h1>
-                <p class="hero-subtitle">Amor que inspira. Presente que eterniza.</p>
-                <div class="hero-actions">
-                    <a href="#catalogo" class="btn btn-ivory">Explorar coleção</a>
-                    <a href="https://wa.me/41988367660" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-light">
-                        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
-                        </svg>
-                        <span>Falar no WhatsApp</span>
-                    </a>
-                </div>
-            </div>
+    <header class="hero" id="destaque">
+        <div class="container">
+            <div class="hero-frame">
+                <div class="hero-manifesto">
+                    <div class="hero-top-bar">
+                        <span id="heroEyebrow">Coleção Especial</span>
+                        <span id="heroPieceTotal">26 peças</span>
+                    </div>
 
-            <div class="hero-gallery" aria-label="Destaques fotografados da coleção">
-                <button type="button" class="hero-shot hero-shot--main" data-open-modal="1" aria-label="Ver detalhes do Colar Flor de Pérola">
-                    <picture>
-                        <source type="image/webp" srcset="assets/img/p1-480.webp 480w, assets/img/p1-900.webp 900w" sizes="(max-width: 859px) 52vw, 30vw">
-                        <img src="imagem 1.jfif" alt="Colar Flor de Pérola" width="1200" height="1600" fetchpriority="high" decoding="async">
-                    </picture>
-                    <span class="hero-shot-caption">
-                        <span class="hero-shot-name">Colar Flor de Pérola</span>
-                        <span class="hero-shot-price">R$ 87,00</span>
-                    </span>
-                </button>
-
-                <div class="hero-gallery-stack">
-                    <button type="button" class="hero-shot hero-shot--side" data-open-modal="8" aria-label="Ver detalhes do Colar Nó Sálvia">
+                    <div class="hero-center">
                         <picture>
-                            <source type="image/webp" srcset="assets/img/p8-480.webp 480w, assets/img/p8-900.webp 900w" sizes="(max-width: 859px) 38vw, 22vw">
-                            <img src="imagem 8.jfif" alt="Colar Nó Sálvia" width="1200" height="1600" decoding="async">
+                            <source type="image/webp" srcset="assets/img/logo-mark.webp">
+                            <img src="logo.png" alt="Ju Dahmer Ateliê" class="hero-monogram" width="411" height="420" fetchpriority="high">
                         </picture>
-                        <span class="hero-shot-caption">
-                            <span class="hero-shot-name">Colar Nó Sálvia</span>
-                            <span class="hero-shot-price">R$ 68,00</span>
-                        </span>
+                        <div class="hero-rule" aria-hidden="true"></div>
+                        <h1 class="hero-title">
+                            <span id="heroTitleLine1">Coleção Especial:</span>
+                            <em class="hero-title-emphasis" id="heroTitleEmphasis">Dia das Mães</em>
+                        </h1>
+                        <p class="hero-subtitle" id="heroSubtitle">Amor que inspira. Presente que eterniza.</p>
+                        <div class="hero-actions">
+                            <a href="#catalogo" class="btn btn-ivory" id="heroPrimaryCta">Explorar coleção</a>
+                            <a href="https://wa.me/41988367660" target="_blank" rel="noopener noreferrer" class="btn btn-dark-on-surface" id="heroWaCta">
+                                <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+                                </svg>
+                                <span id="heroSecondaryCtaLabel">Falar no WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="hero-bottom-bar">
+                        <span id="heroPriceRange">De R$ 28,00 a R$ 87,00</span>
+                        <span>Pedido direto pelo WhatsApp</span>
+                    </div>
+                </div>
+
+                <div class="hero-stage" aria-label="Peças em destaque da campanha">
+                    <button type="button" class="hero-stage-photo-wrap" id="heroStagePhotoBtn" aria-label="Ampliar peça em destaque">
+                        <img src="assets/img/p1-900.webp" alt="Colar Flor de Pérola" class="hero-stage-photo" id="heroStageImg" width="900" height="1200" fetchpriority="high">
                     </button>
 
-                    <button type="button" class="hero-shot hero-shot--side" data-open-modal="22" aria-label="Ver detalhes do Colar Medalha Primavera">
-                        <picture>
-                            <source type="image/webp" srcset="assets/img/p22-480.webp 480w, assets/img/p22-900.webp 900w" sizes="(max-width: 859px) 38vw, 22vw">
-                            <img src="imagem 22.jfif" alt="Colar Medalha Primavera" width="1200" height="1600" decoding="async">
-                        </picture>
-                        <span class="hero-shot-caption">
-                            <span class="hero-shot-name">Colar Medalha Primavera</span>
-                            <span class="hero-shot-price">R$ 87,00</span>
-                        </span>
-                    </button>
+                    <div class="hero-stage-bar">
+                        <div class="hero-stage-meta">
+                            <div>
+                                <p class="hero-stage-kicker">Peça em destaque</p>
+                                <button type="button" class="hero-stage-name-btn" id="heroStageNameBtn">Colar Flor de Pérola</button>
+                            </div>
+                            <span class="hero-stage-price" id="heroStagePrice">R$ 87,00</span>
+                        </div>
+                        <div class="hero-stage-thumbs" id="heroStageThumbs" role="tablist" aria-label="Alternar peça em destaque"></div>
+                    </div>
                 </div>
             </div>
         </div>
     </header>
 
-    <section class="atelier-strip" aria-label="Resumo da coleção">
-        <div class="atelier-strip-inner">
-            <div class="strip-item">
-                <span class="strip-value">26 peças</span>
-                <span class="strip-label">Dia das Mães</span>
-            </div>
-            <div class="strip-item">
-                <span class="strip-value">R$ 28 a R$ 87</span>
-                <span class="strip-label">Valores reais</span>
-            </div>
-            <div class="strip-item">
-                <span class="strip-value">WhatsApp</span>
-                <span class="strip-label">Pedido direto</span>
-            </div>
-        </div>
-    </section>
-
     <main id="catalogo" class="catalog-section">
-        <div class="catalog-header">
-            <div>
-                <p class="section-eyebrow">Ju Dahmer Ateliê</p>
-                <h2 class="section-title">Catálogo da Coleção</h2>
-            </div>
-            <p class="catalog-count" id="catalogCount" aria-live="polite">26 peças na coleção</p>
-        </div>
-
-        <div class="catalog-toolbar">
-            <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Filtrar por estilo de colar"></div>
-
-            <div class="toolbar-controls">
-                <div class="search-field">
-                    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="11" cy="11" r="8"/>
-                        <path d="m21 21-4.3-4.3"/>
-                    </svg>
-                    <label for="searchInput" class="sr-only">Buscar peça por nome</label>
-                    <input type="search" id="searchInput" class="search-input" placeholder="Buscar peça (ex: pérola, nó, rubi)..." autocomplete="off">
-                    <button type="button" id="searchClear" class="search-clear" aria-label="Limpar busca" hidden>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                            <path d="M18 6 6 18M6 6l12 12"/>
-                        </svg>
-                    </button>
+        <div class="container">
+            <div class="catalog-head">
+                <div>
+                    <p class="section-eyebrow">Ju Dahmer Ateliê</p>
+                    <h2 class="section-title">Catálogo</h2>
                 </div>
+                <p class="catalog-count" id="catalogCount" aria-live="polite">26 peças</p>
+            </div>
 
-                <div class="toolbar-selects">
-                    <div class="select-wrap">
-                        <label for="priceFilter" class="sr-only">Filtrar por faixa de valor</label>
-                        <select id="priceFilter" class="toolbar-select">
-                            <option value="todos">Valores</option>
-                            <option value="ate-45">Até R$ 45,00</option>
-                            <option value="46-70">R$ 46,00 a R$ 70,00</option>
-                            <option value="acima-70">Acima de R$ 70,00</option>
-                        </select>
-                        <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                            <path d="m6 9 6 6 6-6"/>
+            <div class="catalog-toolbar">
+                <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Filtrar por estilo de colar"></div>
+
+                <div class="toolbar-controls">
+                    <div class="search-field">
+                        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.3-4.3"/>
                         </svg>
-                    </div>
-
-                    <div class="select-wrap">
-                        <label for="sortSelect" class="sr-only">Ordenar catálogo</label>
-                        <select id="sortSelect" class="toolbar-select">
-                            <option value="padrao">Ordenar</option>
-                            <option value="menor-preco">Menor preço</option>
-                            <option value="maior-preco">Maior preço</option>
-                            <option value="az">Nome A – Z</option>
-                        </select>
-                        <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                            <path d="m6 9 6 6 6-6"/>
-                        </svg>
-                    </div>
-
-                    <div class="grid-toggle" role="group" aria-label="Visualização da grade no celular">
-                        <button type="button" id="gridTwoBtn" class="grid-toggle-btn is-active" aria-pressed="true" aria-label="Grade em duas colunas">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
-                                <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
-                            </svg>
-                        </button>
-                        <button type="button" id="gridOneBtn" class="grid-toggle-btn" aria-pressed="false" aria-label="Grade em uma coluna">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                <rect x="3" y="4" width="18" height="7"/><rect x="3" y="14" width="18" height="7"/>
+                        <label for="searchInput" class="sr-only">Buscar peça por nome</label>
+                        <input type="search" id="searchInput" class="search-input" placeholder="Buscar peça (pérola, nó, rubi)..." autocomplete="off">
+                        <button type="button" id="searchClear" class="search-clear" aria-label="Limpar busca" hidden>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M18 6 6 18M6 6l12 12"/>
                             </svg>
                         </button>
                     </div>
+
+                    <div class="toolbar-selects">
+                        <div class="select-wrap">
+                            <label for="priceFilter" class="sr-only">Filtrar por faixa de valor</label>
+                            <select id="priceFilter" class="toolbar-select">
+                                <option value="todos">Valores</option>
+                                <option value="ate-45">Até R$ 45,00</option>
+                                <option value="46-70">R$ 46 a R$ 70</option>
+                                <option value="acima-70">Acima de R$ 70</option>
+                            </select>
+                            <svg class="select-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="m6 9 6 6 6-6"/>
+                            </svg>
+                        </div>
+
+                        <div class="select-wrap">
+                            <label for="sortSelect" class="sr-only">Ordenar catálogo</label>
+                            <select id="sortSelect" class="toolbar-select">
+                                <option value="padrao">Ordenar</option>
+                                <option value="menor-preco">Menor preço</option>
+                                <option value="maior-preco">Maior preço</option>
+                                <option value="az">Nome A – Z</option>
+                            </select>
+                            <svg class="select-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="m6 9 6 6 6-6"/>
+                            </svg>
+                        </div>
+
+                        <div class="grid-toggle" role="group" aria-label="Visualização da grade no celular">
+                            <button type="button" id="gridTwoBtn" class="grid-toggle-btn is-active" aria-pressed="true" aria-label="Grade em duas colunas">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                    <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                                    <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+                                </svg>
+                            </button>
+                            <button type="button" id="gridOneBtn" class="grid-toggle-btn" aria-pressed="false" aria-label="Grade em uma coluna">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                    <rect x="3" y="4" width="18" height="7"/><rect x="3" y="14" width="18" height="7"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="product-grid" id="productGrid"></div>
+            <div class="product-grid" id="productGrid"></div>
 
-        <div class="empty-state" id="emptyState" hidden>
-            <p class="empty-state-title">Nenhuma peça encontrada</p>
-            <p class="empty-state-text">Tente outro termo ou limpe os filtros para ver todas as 26 peças da coleção.</p>
-            <button type="button" class="btn btn-primary-dark" id="resetFiltersBtn">Ver todas as peças</button>
+            <div class="empty-state" id="emptyState" hidden>
+                <p class="empty-state-title">Nenhuma peça encontrada</p>
+                <p class="empty-state-text">Tente outro termo ou limpe os filtros para ver todas as peças da coleção.</p>
+                <button type="button" class="btn btn-dark" id="resetFiltersBtn">Ver todas as peças</button>
+            </div>
         </div>
     </main>
 
-    <section class="atelier-cta" id="atendimento" aria-labelledby="atendimentoTitle">
-        <div class="atelier-cta-inner">
-            <div>
-                <p class="section-eyebrow">Atendimento Personalizado</p>
-                <h2 id="atendimentoTitle" class="atelier-cta-quote">Amor que inspira. Presente que eterniza.</h2>
-                <p class="atelier-cta-sub">
-                    Ficou em dúvida entre duas peças ou quer confirmar disponibilidade para presentear? Fale diretamente com o Ju Dahmer Ateliê pelo WhatsApp.
-                </p>
-            </div>
-            <div class="atelier-cta-actions">
-                <a href="https://wa.me/41988367660" target="_blank" rel="noopener noreferrer" class="btn btn-primary-dark">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                        <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
-                    </svg>
-                    <span>Conversar no WhatsApp</span>
-                </a>
+    <section class="editorial-band" id="atendimento" aria-labelledby="editorialQuote">
+        <div class="container">
+            <div class="editorial-grid">
+                <div class="editorial-copy">
+                    <p class="section-eyebrow">Atendimento do Ateliê</p>
+                    <h2 id="editorialQuote" class="editorial-quote">Feito para quem sempre cuidou de você.</h2>
+                    <p class="editorial-sub" id="editorialSub">Peças artesanais em cordão trançado, nós escultóricos e acabamentos dourados, escolhidas com carinho para celebrar quem merece o melhor.</p>
+                </div>
+                <div class="editorial-cta-cell">
+                    <span class="editorial-phone" id="editorialPhone">WhatsApp · (41) 98836-7660</span>
+                    <a href="https://wa.me/41988367660" target="_blank" rel="noopener noreferrer" class="btn btn-dark" id="editorialWaBtn">
+                        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+                        </svg>
+                        <span>Conversar no WhatsApp</span>
+                    </a>
+                </div>
             </div>
         </div>
     </section>
 
     <footer class="site-footer">
-        <div class="footer-inner">
-            <div class="footer-logo-frame">
+        <div class="container">
+            <div class="footer-center">
                 <picture>
                     <source type="image/webp" srcset="assets/img/logo-mark.webp">
-                    <img src="logo.png" alt="Ju Dahmer Ateliê" width="108" height="110" loading="lazy">
+                    <img src="logo.png" alt="Ju Dahmer Ateliê" class="footer-monogram" width="96" height="98" loading="lazy">
                 </picture>
+                <div class="footer-rule" aria-hidden="true"></div>
+                <p class="footer-closing" id="footerClosing">Feliz Dia das Mães!</p>
+                <a href="https://wa.me/41988367660" target="_blank" rel="noopener noreferrer" class="footer-wa-btn" id="footerWaBtn">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+                    </svg>
+                    <span id="footerWaLabel">WhatsApp · (41) 98836-7660</span>
+                </a>
             </div>
-            <div class="footer-rule" aria-hidden="true"></div>
-            <p class="footer-text">Feito para quem sempre cuidou de você.</p>
-            <p class="footer-sub">Feliz Dia das Mães!</p>
-            <a href="https://wa.me/41988367660" target="_blank" rel="noopener noreferrer" class="footer-wa-link">
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                    <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
-                </svg>
-                <span>WhatsApp · (41) 98836-7660</span>
-            </a>
 
-            <div class="footer-bottom">
-                <span>Ju Dahmer Ateliê · Coleção Dia das Mães</span>
-                <a href="#topo" class="footer-top-link">Voltar ao topo ↑</a>
+            <div class="footer-bar">
+                <span id="footerCopyright">Ju Dahmer Ateliê · Coleção Dia das Mães</span>
+                <div class="footer-bar-right">
+                    <button type="button" class="footer-studio-btn" id="openStudioBtn">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <span>Personalizar campanha</span>
+                    </button>
+                    <a href="#topo" class="footer-top-link">Voltar ao topo ↑</a>
+                </div>
             </div>
         </div>
     </footer>
 
-    <a href="https://wa.me/41988367660" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Falar com Ju Dahmer Ateliê pelo WhatsApp">
-        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+    <a href="https://wa.me/41988367660" target="_blank" rel="noopener noreferrer" class="whatsapp-float" id="floatWaBtn" aria-label="Falar com Ju Dahmer Ateliê pelo WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
             <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
         </svg>
+        <span class="whatsapp-float-label">WhatsApp</span>
     </a>
 
     <!-- Product Detail Modal -->
     <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
         <div class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
             <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Fechar detalhes da peça">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                     <path d="M18 6 6 18M6 6l12 12"/>
                 </svg>
             </button>
@@ -308,17 +297,17 @@
             <div class="modal-media" id="modalMedia">
                 <img id="modalImg" src="imagem 1.jfif" alt="Colar" width="1200" height="1600">
                 <button type="button" class="modal-nav-btn modal-nav-prev" id="modalPrevBtn" aria-label="Peça anterior">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                         <path d="m15 18-6-6 6-6"/>
                     </svg>
                 </button>
                 <button type="button" class="modal-nav-btn modal-nav-next" id="modalNextBtn" aria-label="Próxima peça">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                         <path d="m9 18 6-6-6-6"/>
                     </svg>
                 </button>
                 <button type="button" class="modal-zoom-btn" id="modalZoomBtn" aria-pressed="false">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/>
                     </svg>
                     <span>Ampliar</span>
@@ -348,22 +337,18 @@
                 </div>
 
                 <div class="modal-actions">
-                    <a href="https://wa.me/41988367660" target="_blank" rel="noopener noreferrer" class="btn btn-primary-dark" id="modalWaBtn">
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <a href="https://wa.me/41988367660" target="_blank" rel="noopener noreferrer" class="btn btn-dark" id="modalWaBtn">
+                        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                             <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
                         </svg>
                         <span>Comprar via WhatsApp</span>
                     </a>
 
                     <div class="modal-secondary-row">
-                        <button type="button" class="btn btn-outline-dark" id="modalFavBtn" aria-pressed="false">
+                        <button type="button" class="btn btn-outline" id="modalFavBtn" aria-pressed="false">
                             <span>Salvar peça</span>
                         </button>
-                        <button type="button" class="btn btn-outline-dark" id="modalShareBtn">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
-                                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
-                            </svg>
+                        <button type="button" class="btn btn-outline" id="modalShareBtn">
                             <span>Copiar link</span>
                         </button>
                     </div>
@@ -374,11 +359,11 @@
 
     <!-- Selection Drawer -->
     <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true">
-        <aside class="selection-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+        <aside class="side-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
             <div class="drawer-header">
                 <h2 class="drawer-title" id="drawerTitle">Minha Seleção</h2>
                 <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Fechar minha seleção">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                         <path d="M18 6 6 18M6 6l12 12"/>
                     </svg>
                 </button>
@@ -389,17 +374,87 @@
                     <span class="drawer-total-label">Total estimado</span>
                     <span class="drawer-total-value" id="drawerTotalValue">R$ 0,00</span>
                 </div>
-                <a href="https://wa.me/41988367660" target="_blank" rel="noopener noreferrer" class="btn btn-primary-dark" id="drawerWaBtn">
+                <a href="https://wa.me/41988367660" target="_blank" rel="noopener noreferrer" class="btn btn-dark" id="drawerWaBtn">
                     <span>Enviar seleção no WhatsApp</span>
                 </a>
-                <button type="button" class="drawer-clear-btn" id="drawerClearBtn">Limpar seleção</button>
+                <button type="button" class="drawer-text-btn" id="drawerClearBtn">Limpar seleção</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Campaign Studio Drawer (Live Preview + Export campanha.json) -->
+    <div class="drawer-backdrop" id="studioBackdrop" aria-hidden="true">
+        <aside class="side-drawer" role="dialog" aria-modal="true" aria-labelledby="studioTitle">
+            <div class="drawer-header">
+                <h2 class="drawer-title" id="studioTitle">Campanha do Site</h2>
+                <button type="button" class="drawer-close" id="studioCloseBtn" aria-label="Fechar painel de campanha">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M18 6 6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="drawer-body">
+                <div class="studio-status">
+                    <span id="studioSourceText">Cadastro sincronizado</span>
+                    <span class="studio-status-tag" id="studioSourceTag">Remoto</span>
+                </div>
+
+                <div>
+                    <span class="studio-label">Presets prontos (prévia ao vivo)</span>
+                    <div class="preset-grid" id="studioPresetGrid"></div>
+                </div>
+
+                <div class="studio-field">
+                    <label for="studioTitle1" class="studio-label">Título (linha 1)</label>
+                    <input type="text" id="studioTitle1" class="studio-input">
+                </div>
+
+                <div class="studio-field">
+                    <label for="studioTitle2" class="studio-label">Título em destaque</label>
+                    <input type="text" id="studioTitle2" class="studio-input">
+                </div>
+
+                <div class="studio-field">
+                    <label for="studioSubtitle" class="studio-label">Subtítulo</label>
+                    <input type="text" id="studioSubtitle" class="studio-input">
+                </div>
+
+                <div class="studio-field">
+                    <label for="studioCta" class="studio-label">Chamada do botão principal</label>
+                    <input type="text" id="studioCta" class="studio-input">
+                </div>
+
+                <div class="studio-field">
+                    <label for="studioFeaturedSelect" class="studio-label">Peça principal em destaque</label>
+                    <select id="studioFeaturedSelect" class="studio-select"></select>
+                </div>
+
+                <div class="studio-field">
+                    <label for="studioColorPicker" class="studio-label">Cor sólida da campanha</label>
+                    <div class="studio-color-row">
+                        <input type="color" id="studioColorPicker" class="studio-color-input" aria-label="Escolher cor principal da campanha">
+                        <input type="text" id="studioColorHex" class="studio-input" maxlength="7" aria-label="Código hexadecimal da cor">
+                    </div>
+                </div>
+
+                <div class="studio-field">
+                    <label for="studioClosing" class="studio-label">Frase de fechamento</label>
+                    <input type="text" id="studioClosing" class="studio-input">
+                </div>
+            </div>
+            <div class="drawer-footer">
+                <div class="studio-actions-row">
+                    <button type="button" class="btn btn-dark" id="studioCopyJsonBtn">Copiar JSON</button>
+                    <button type="button" class="btn btn-outline" id="studioDownloadJsonBtn">Baixar JSON</button>
+                </div>
+                <button type="button" class="drawer-text-btn" id="studioResetBtn">Restaurar campanha do cadastro</button>
             </div>
         </aside>
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="produtos.js"></script>
+    <script src="fallback-data.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

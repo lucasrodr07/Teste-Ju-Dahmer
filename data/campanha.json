@@ -1,0 +1,132 @@
+{
+  "campanhaAtiva": "dia-das-maes",
+  "personalizacao": {},
+  "presets": {
+    "dia-das-maes": {
+      "id": "dia-das-maes",
+      "nome": "Dia das Mães",
+      "tituloPagina": "Ju Dahmer Ateliê | Coleção Dia das Mães",
+      "eyebrow": "Coleção Especial",
+      "tituloLinha1": "Coleção Especial:",
+      "tituloDestaque": "Dia das Mães",
+      "subtitulo": "Amor que inspira. Presente que eterniza.",
+      "ctaPrincipal": "Explorar coleção",
+      "ctaSecundario": "Falar no WhatsApp",
+      "fraseEditorial": "Feito para quem sempre cuidou de você.",
+      "subEditorial": "Peças artesanais em cordão trançado, nós escultóricos e acabamentos dourados, escolhidas com carinho para celebrar quem merece o melhor.",
+      "fechamento": "Feliz Dia das Mães!",
+      "destaqueIds": [1, 8, 22],
+      "cores": {
+        "superficie": "#7F8A59",
+        "superficieEscura": "#2E3621",
+        "destaque": "#3D472B",
+        "detalhe": "#C8A962"
+      }
+    },
+    "dia-dos-namorados": {
+      "id": "dia-dos-namorados",
+      "nome": "Dia dos Namorados",
+      "tituloPagina": "Ju Dahmer Ateliê | Especial Dia dos Namorados",
+      "eyebrow": "Edição Romântica",
+      "tituloLinha1": "Especial",
+      "tituloDestaque": "Dia dos Namorados",
+      "subtitulo": "Um gesto artesanal para marcar quem faz o seu mundo mais bonito.",
+      "ctaPrincipal": "Ver peças para presentear",
+      "ctaSecundario": "Pedir indicação no WhatsApp",
+      "fraseEditorial": "Detalhes feitos à mão para histórias que merecem durar.",
+      "subEditorial": "Tons intensos de bordô, rubi e dourado reunidos em colares autorais prontos para surpreender no Dia dos Namorados.",
+      "fechamento": "Feliz Dia dos Namorados!",
+      "destaqueIds": [11, 25, 5],
+      "cores": {
+        "superficie": "#6B2B3A",
+        "superficieEscura": "#3E1720",
+        "destaque": "#6B2B3A",
+        "detalhe": "#D3B47A"
+      }
+    },
+    "natal": {
+      "id": "natal",
+      "nome": "Natal",
+      "tituloPagina": "Ju Dahmer Ateliê | Coleção de Natal",
+      "eyebrow": "Seleção de Festas",
+      "tituloLinha1": "Presentes de",
+      "tituloDestaque": "Natal",
+      "subtitulo": "Brilho sutil, textura artesanal e afeto em cada escolha de fim de ano.",
+      "ctaPrincipal": "Descobrir presentes",
+      "ctaSecundario": "Reservar pelo WhatsApp",
+      "fraseEditorial": "Presentear com alma é o gesto mais bonito das festas.",
+      "subEditorial": "Medalhas esmaltadas, dourados luminosos e tramas elegantes para compor produções festivas e presentes memoráveis.",
+      "fechamento": "Boas Festas e Feliz Natal!",
+      "destaqueIds": [6, 13, 22],
+      "cores": {
+        "superficie": "#284336",
+        "superficieEscura": "#182A21",
+        "destaque": "#284336",
+        "detalhe": "#CFAF68"
+      }
+    },
+    "aniversario": {
+      "id": "aniversario",
+      "nome": "Aniversário / Presente",
+      "tituloPagina": "Ju Dahmer Ateliê | Guia de Presentes",
+      "eyebrow": "Guia de Presentes",
+      "tituloLinha1": "Presentes com",
+      "tituloDestaque": "Significado",
+      "subtitulo": "Colares artesanais que celebram datas especiais com personalidade.",
+      "ctaPrincipal": "Escolher presente",
+      "ctaSecundario": "Ajuda para escolher",
+      "fraseEditorial": "Cada data especial pede uma peça inesquecível.",
+      "subEditorial": "Do minimalismo clássico aos nós autorais — encontre o presente certo e finalize seu pedido diretamente pelo WhatsApp.",
+      "fechamento": "Feito com cuidado no Ju Dahmer Ateliê.",
+      "destaqueIds": [19, 10, 1],
+      "cores": {
+        "superficie": "#8A4C36",
+        "superficieEscura": "#532B1D",
+        "destaque": "#7B412D",
+        "detalhe": "#D4B67B"
+      }
+    },
+    "colecao-nova": {
+      "id": "colecao-nova",
+      "nome": "Coleção Nova",
+      "tituloPagina": "Ju Dahmer Ateliê | Nova Coleção",
+      "eyebrow": "Lançamento do Ateliê",
+      "tituloLinha1": "Chegou a",
+      "tituloDestaque": "Nova Coleção",
+      "subtitulo": "Formas orgânicas, cordões trançados e novas combinações de cor e brilho.",
+      "ctaPrincipal": "Conhecer lançamentos",
+      "ctaSecundario": "Atendimento no WhatsApp",
+      "fraseEditorial": "Textura, equilíbrio e presença em cada nó.",
+      "subEditorial": "Uma curadoria contemporânea criada em pequenas séries para acompanhar do cotidiano às ocasiões especiais.",
+      "fechamento": "Ju Dahmer Ateliê · Nova Temporada",
+      "destaqueIds": [8, 7, 17],
+      "cores": {
+        "superficie": "#35332E",
+        "superficieEscura": "#1E1D1A",
+        "destaque": "#35332E",
+        "detalhe": "#C8A962"
+      }
+    },
+    "perene": {
+      "id": "perene",
+      "nome": "Sem campanha / Perene",
+      "tituloPagina": "Ju Dahmer Ateliê | Catálogo de Colares Artesanais",
+      "eyebrow": "Ateliê Autoral",
+      "tituloLinha1": "Ju Dahmer",
+      "tituloDestaque": "Ateliê",
+      "subtitulo": "Colares artesanais criados com calma, textura e atenção a cada detalhe.",
+      "ctaPrincipal": "Ver catálogo completo",
+      "ctaSecundario": "Falar no WhatsApp",
+      "fraseEditorial": "Beleza atemporal feita à mão, peça por peça.",
+      "subEditorial": "Conheça todas as peças disponíveis no ateliê e faça seu pedido diretamente pelo WhatsApp.",
+      "fechamento": "Ju Dahmer Ateliê",
+      "destaqueIds": [1, 8, 19],
+      "cores": {
+        "superficie": "#7F8A59",
+        "superficieEscura": "#2E3621",
+        "destaque": "#3D472B",
+        "detalhe": "#C8A962"
+      }
+    }
+  }
+}

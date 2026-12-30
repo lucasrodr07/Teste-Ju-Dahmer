@@ -1,0 +1,15 @@
+{
+  "marca": "Ju Dahmer Ateliê",
+  "marcaCurta": "Ju Dahmer",
+  "subtituloMarca": "Ateliê",
+  "whatsapp": "41988367660",
+  "whatsappExibicao": "(41) 98836-7660",
+  "textoPadrao": "Olá, tudo bem? Tenho interesse no ",
+  "siteUrl": "https://lucasrodr07.github.io/Teste-Ju-Dahmer/",
+  "categorias": [
+    { "id": "todos", "label": "Toda a coleção" },
+    { "id": "pingentes", "label": "Com pingente" },
+    { "id": "nos-tramas", "label": "Nós & tramas" },
+    { "id": "longos", "label": "Longos & gravatinha" }
+  ]
+}
