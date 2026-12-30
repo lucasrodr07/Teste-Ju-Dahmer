@@ -1,355 +1,405 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ju Dahmer Ateliê | Coleção Dia das Mães</title>
+    <meta name="description" content="Ju Dahmer Ateliê — Coleção Especial: Dia das Mães. Amor que inspira. Presente que eterniza. 26 colares artesanais com pedido direto pelo WhatsApp.">
+    <meta name="theme-color" content="#7f8a59">
+    <link rel="canonical" href="https://lucasrodr07.github.io/Teste-Ju-Dahmer/">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Ju Dahmer Ateliê">
+    <meta property="og:title" content="Ju Dahmer Ateliê | Coleção Especial: Dia das Mães">
+    <meta property="og:description" content="Amor que inspira. Presente que eterniza. Conheça os 26 colares da Coleção Dia das Mães e faça seu pedido direto pelo WhatsApp.">
+    <meta property="og:url" content="https://lucasrodr07.github.io/Teste-Ju-Dahmer/">
+    <meta property="og:image" content="https://lucasrodr07.github.io/Teste-Ju-Dahmer/assets/img/og-cover.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ju Dahmer Ateliê | Coleção Dia das Mães">
+    <meta name="twitter:description" content="Amor que inspira. Presente que eterniza. 26 colares artesanais com pedido direto pelo WhatsApp.">
+    <meta name="twitter:image" content="https://lucasrodr07.github.io/Teste-Ju-Dahmer/assets/img/og-cover.jpg">
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+
+    <!-- Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --verde-institucional: #7f8a59;
-            --fundo-site: #FAF9F6;
-            --texto-principal: #2C3E2D;
-            --texto-secundario: #7A7A7A;
-            --detalhe-dourado: #D4AF37;
-            --transicao-suave: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    <link rel="stylesheet" href="styles.css">
 
-        body {
-            background-color: var(--fundo-site);
-            color: var(--texto-principal);
-            font-family: 'Montserrat', sans-serif;
-            overflow-x: hidden;
-            line-height: 1.6;
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Ju Dahmer Ateliê | Coleção Especial: Dia das Mães",
+        "description": "Amor que inspira. Presente que eterniza. Coleção Especial Dia das Mães do Ju Dahmer Ateliê.",
+        "url": "https://lucasrodr07.github.io/Teste-Ju-Dahmer/",
+        "inLanguage": "pt-BR",
+        "publisher": {
+            "@type": "Organization",
+            "name": "Ju Dahmer Ateliê",
+            "logo": "https://lucasrodr07.github.io/Teste-Ju-Dahmer/logo.png"
         }
-
-        .fade-in {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: var(--transicao-suave);
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        header {
-            background-color: var(--verde-institucional);
-            padding: 50px 20px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .logo-container img {
-            max-width: 250px;
-            height: auto;
-            margin-bottom: 20px;
-        }
-
-        .divisor-header {
-            width: 80px;
-            height: 1px;
-            background-color: var(--detalhe-dourado);
-            margin: 20px 0;
-        }
-
-        h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
-            color: white;
-            margin-bottom: 12px;
-            font-weight: 400;
-            letter-spacing: 1px;
-        }
-
-        h2 {
-            font-size: 0.8rem;
-            color: rgba(255, 255, 255, 0.85);
-            letter-spacing: 6px;
-            text-transform: uppercase;
-            font-weight: 300;
-        }
-
-        .main-container {
-            max-width: 1200px;
-            margin: 80px auto;
-            padding: 0 24px;
-        }
-
-        .product-grid {
-            display: grid;
-            gap: 48px;
-            grid-template-columns: 1fr;
-        }
-
-        @media (min-width: 768px) {
-            .product-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-
-        @media (min-width: 1024px) {
-            .product-grid { grid-template-columns: repeat(3, 1fr); }
-        }
-
-        .card {
-            background: white;
-            border-radius: 4px;
-            overflow: hidden;
-            transition: var(--transicao-suave);
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.03);
-            border: 1px solid rgba(0,0,0,0.02);
-        }
-
-        .card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.08);
-        }
-
-        .image-box {
-            width: 100%;
-            aspect-ratio: 4 / 5;
-            overflow: hidden;
-            background-color: #f8f8f8;
-        }
-
-        .image-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: var(--transicao-suave);
-        }
-
-        .card:hover .image-box img {
-            transform: scale(1.05);
-        }
-
-        .info-box {
-            padding: 30px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .product-name {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.25rem;
-            margin-bottom: 12px;
-            color: var(--texto-principal);
-            font-weight: 400;
-        }
-
-        .divisor-card {
-            width: 40px;
-            height: 1px;
-            background-color: var(--detalhe-dourado);
-            margin: 12px 0;
-            opacity: 0.6;
-        }
-
-        .product-price {
-            font-size: 1.1rem;
-            font-weight: 400;
-            color: var(--texto-secundario);
-            margin-bottom: 25px;
-        }
-
-        .btn-whatsapp {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: transparent;
-            color: var(--verde-institucional);
-            border: 1.5px solid var(--verde-institucional);
-            padding: 14px 20px;
-            text-decoration: none;
-            font-size: 0.85rem;
-            letter-spacing: 2.5px;
-            text-transform: uppercase;
-            transition: var(--transicao-suave);
-            width: 100%;
-            font-weight: 500;
-        }
-
-        .btn-whatsapp:hover {
-            background-color: var(--verde-institucional);
-            color: white;
-        }
-
-        .whatsapp-float {
-            position: fixed;
-            bottom: 40px;
-            right: 40px;
-            background-color: white;
-            color: var(--verde-institucional);
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-            text-decoration: none;
-            z-index: 9999;
-            transition: var(--transicao-suave);
-            border: 1px solid var(--verde-institucional);
-        }
-
-        .whatsapp-float:hover {
-            transform: scale(1.15) rotate(5deg);
-        }
-
-        footer {
-            padding: 100px 20px;
-            text-align: center;
-            background-color: white;
-            border-top: 1px solid rgba(212, 175, 55, 0.1);
-        }
-
-        .footer-text {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.4rem;
-            font-style: italic;
-            margin-bottom: 15px;
-            color: var(--texto-principal);
-        }
-
-        .footer-sub {
-            font-size: 0.85rem;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            color: var(--detalhe-dourado);
-            font-weight: 400;
-        }
-
-        .heart-icon {
-            display: inline-block;
-            margin-top: 15px;
-            font-size: 1.2rem;
-            color: var(--verde-institucional);
-        }
-    </style>
+    }
+    </script>
 </head>
-<body>
+<body id="topo">
+    <a href="#catalogo" class="skip-link">Pular para o catálogo</a>
 
-    <header class="fade-in">
-        <div class="logo-container">
-            <img src="logo.png" alt="Ju Dahmer Ateliê">
+    <nav class="site-nav" id="siteNav" aria-label="Navegação principal">
+        <div class="nav-inner">
+            <a href="#topo" class="nav-brand" aria-label="Ju Dahmer Ateliê — Início">
+                <span class="nav-brand-name">Ju Dahmer</span>
+                <span class="nav-brand-sub">Ateliê</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#destaques">Destaques</a></li>
+                <li><a href="#catalogo">Catálogo</a></li>
+                <li><a href="#atendimento">Atendimento</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button type="button" class="nav-icon-btn" id="navSearchBtn" aria-label="Buscar no catálogo">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <span class="sr-only">Buscar</span>
+                </button>
+                <button type="button" class="nav-icon-btn nav-selection-btn" id="navSelectionBtn" aria-label="Abrir minha seleção de peças">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                    </svg>
+                    <span class="nav-selection-label">Seleção</span>
+                    <span class="selection-badge is-empty" id="selectionBadge">0</span>
+                </button>
+            </div>
         </div>
-        <div class="divisor-header"></div>
-        <h1>Coleção Especial: Dia das Mães</h1>
-        <h2>Amor que inspira. Presente que eterniza.</h2>
+    </nav>
+
+    <header class="hero" id="destaques">
+        <div class="hero-inner">
+            <div class="hero-editorial">
+                <div class="hero-logo-wrap">
+                    <picture>
+                        <source type="image/webp" srcset="assets/img/logo-mark.webp">
+                        <img src="logo.png" alt="Ju Dahmer Ateliê" class="hero-logo" width="411" height="420" fetchpriority="high">
+                    </picture>
+                </div>
+                <div class="hero-rule" aria-hidden="true"></div>
+                <p class="hero-eyebrow">Edição Especial · 26 Peças</p>
+                <h1 class="hero-title">Coleção Especial:<br><em>Dia das Mães</em></h1>
+                <p class="hero-subtitle">Amor que inspira. Presente que eterniza.</p>
+                <div class="hero-actions">
+                    <a href="#catalogo" class="btn btn-ivory">Explorar coleção</a>
+                    <a href="https://wa.me/41988367660" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-light">
+                        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+                        </svg>
+                        <span>Falar no WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-gallery" aria-label="Destaques fotografados da coleção">
+                <button type="button" class="hero-shot hero-shot--main" data-open-modal="1" aria-label="Ver detalhes do Colar Flor de Pérola">
+                    <picture>
+                        <source type="image/webp" srcset="assets/img/p1-480.webp 480w, assets/img/p1-900.webp 900w" sizes="(max-width: 859px) 52vw, 30vw">
+                        <img src="imagem 1.jfif" alt="Colar Flor de Pérola" width="1200" height="1600" fetchpriority="high" decoding="async">
+                    </picture>
+                    <span class="hero-shot-caption">
+                        <span class="hero-shot-name">Colar Flor de Pérola</span>
+                        <span class="hero-shot-price">R$ 87,00</span>
+                    </span>
+                </button>
+
+                <div class="hero-gallery-stack">
+                    <button type="button" class="hero-shot hero-shot--side" data-open-modal="8" aria-label="Ver detalhes do Colar Nó Sálvia">
+                        <picture>
+                            <source type="image/webp" srcset="assets/img/p8-480.webp 480w, assets/img/p8-900.webp 900w" sizes="(max-width: 859px) 38vw, 22vw">
+                            <img src="imagem 8.jfif" alt="Colar Nó Sálvia" width="1200" height="1600" decoding="async">
+                        </picture>
+                        <span class="hero-shot-caption">
+                            <span class="hero-shot-name">Colar Nó Sálvia</span>
+                            <span class="hero-shot-price">R$ 68,00</span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="hero-shot hero-shot--side" data-open-modal="22" aria-label="Ver detalhes do Colar Medalha Primavera">
+                        <picture>
+                            <source type="image/webp" srcset="assets/img/p22-480.webp 480w, assets/img/p22-900.webp 900w" sizes="(max-width: 859px) 38vw, 22vw">
+                            <img src="imagem 22.jfif" alt="Colar Medalha Primavera" width="1200" height="1600" decoding="async">
+                        </picture>
+                        <span class="hero-shot-caption">
+                            <span class="hero-shot-name">Colar Medalha Primavera</span>
+                            <span class="hero-shot-price">R$ 87,00</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
     </header>
 
-    <main class="main-container">
+    <section class="atelier-strip" aria-label="Resumo da coleção">
+        <div class="atelier-strip-inner">
+            <div class="strip-item">
+                <span class="strip-value">26 peças</span>
+                <span class="strip-label">Dia das Mães</span>
+            </div>
+            <div class="strip-item">
+                <span class="strip-value">R$ 28 a R$ 87</span>
+                <span class="strip-label">Valores reais</span>
+            </div>
+            <div class="strip-item">
+                <span class="strip-value">WhatsApp</span>
+                <span class="strip-label">Pedido direto</span>
+            </div>
+        </div>
+    </section>
+
+    <main id="catalogo" class="catalog-section">
+        <div class="catalog-header">
+            <div>
+                <p class="section-eyebrow">Ju Dahmer Ateliê</p>
+                <h2 class="section-title">Catálogo da Coleção</h2>
+            </div>
+            <p class="catalog-count" id="catalogCount" aria-live="polite">26 peças na coleção</p>
+        </div>
+
+        <div class="catalog-toolbar">
+            <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Filtrar por estilo de colar"></div>
+
+            <div class="toolbar-controls">
+                <div class="search-field">
+                    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <label for="searchInput" class="sr-only">Buscar peça por nome</label>
+                    <input type="search" id="searchInput" class="search-input" placeholder="Buscar peça (ex: pérola, nó, rubi)..." autocomplete="off">
+                    <button type="button" id="searchClear" class="search-clear" aria-label="Limpar busca" hidden>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M18 6 6 18M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="toolbar-selects">
+                    <div class="select-wrap">
+                        <label for="priceFilter" class="sr-only">Filtrar por faixa de valor</label>
+                        <select id="priceFilter" class="toolbar-select">
+                            <option value="todos">Valores</option>
+                            <option value="ate-45">Até R$ 45,00</option>
+                            <option value="46-70">R$ 46,00 a R$ 70,00</option>
+                            <option value="acima-70">Acima de R$ 70,00</option>
+                        </select>
+                        <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6"/>
+                        </svg>
+                    </div>
+
+                    <div class="select-wrap">
+                        <label for="sortSelect" class="sr-only">Ordenar catálogo</label>
+                        <select id="sortSelect" class="toolbar-select">
+                            <option value="padrao">Ordenar</option>
+                            <option value="menor-preco">Menor preço</option>
+                            <option value="maior-preco">Maior preço</option>
+                            <option value="az">Nome A – Z</option>
+                        </select>
+                        <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6"/>
+                        </svg>
+                    </div>
+
+                    <div class="grid-toggle" role="group" aria-label="Visualização da grade no celular">
+                        <button type="button" id="gridTwoBtn" class="grid-toggle-btn is-active" aria-pressed="true" aria-label="Grade em duas colunas">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                                <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+                            </svg>
+                        </button>
+                        <button type="button" id="gridOneBtn" class="grid-toggle-btn" aria-pressed="false" aria-label="Grade em uma coluna">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <rect x="3" y="4" width="18" height="7"/><rect x="3" y="14" width="18" height="7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div class="product-grid" id="productGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+            <p class="empty-state-title">Nenhuma peça encontrada</p>
+            <p class="empty-state-text">Tente outro termo ou limpe os filtros para ver todas as 26 peças da coleção.</p>
+            <button type="button" class="btn btn-primary-dark" id="resetFiltersBtn">Ver todas as peças</button>
+        </div>
     </main>
 
-    <a href="https://wa.me/41988367660" target="_blank" class="whatsapp-float">
-        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16">
+    <section class="atelier-cta" id="atendimento" aria-labelledby="atendimentoTitle">
+        <div class="atelier-cta-inner">
+            <div>
+                <p class="section-eyebrow">Atendimento Personalizado</p>
+                <h2 id="atendimentoTitle" class="atelier-cta-quote">Amor que inspira. Presente que eterniza.</h2>
+                <p class="atelier-cta-sub">
+                    Ficou em dúvida entre duas peças ou quer confirmar disponibilidade para presentear? Fale diretamente com o Ju Dahmer Ateliê pelo WhatsApp.
+                </p>
+            </div>
+            <div class="atelier-cta-actions">
+                <a href="https://wa.me/41988367660" target="_blank" rel="noopener noreferrer" class="btn btn-primary-dark">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+                    </svg>
+                    <span>Conversar no WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-logo-frame">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/logo-mark.webp">
+                    <img src="logo.png" alt="Ju Dahmer Ateliê" width="108" height="110" loading="lazy">
+                </picture>
+            </div>
+            <div class="footer-rule" aria-hidden="true"></div>
+            <p class="footer-text">Feito para quem sempre cuidou de você.</p>
+            <p class="footer-sub">Feliz Dia das Mães!</p>
+            <a href="https://wa.me/41988367660" target="_blank" rel="noopener noreferrer" class="footer-wa-link">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+                </svg>
+                <span>WhatsApp · (41) 98836-7660</span>
+            </a>
+
+            <div class="footer-bottom">
+                <span>Ju Dahmer Ateliê · Coleção Dia das Mães</span>
+                <a href="#topo" class="footer-top-link">Voltar ao topo ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/41988367660" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Falar com Ju Dahmer Ateliê pelo WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
             <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
         </svg>
     </a>
 
-    <footer class="fade-in">
-        <p class="footer-text">Feito para quem sempre cuidou de você.</p>
-        <p class="footer-sub">Feliz Dia das Mães!</p>
-        <div class="heart-icon">♥</div>
-    </footer>
+    <!-- Product Detail Modal -->
+    <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+        <div class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Fechar detalhes da peça">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M18 6 6 18M6 6l12 12"/>
+                </svg>
+            </button>
 
-    <script>
-        const CONFIG = {
-            whatsapp: "41988367660",
-            textoPadrao: "Olá, tudo bem? Tenho interesse no "
-        };
+            <div class="modal-media" id="modalMedia">
+                <img id="modalImg" src="imagem 1.jfif" alt="Colar" width="1200" height="1600">
+                <button type="button" class="modal-nav-btn modal-nav-prev" id="modalPrevBtn" aria-label="Peça anterior">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="m15 18-6-6 6-6"/>
+                    </svg>
+                </button>
+                <button type="button" class="modal-nav-btn modal-nav-next" id="modalNextBtn" aria-label="Próxima peça">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="m9 18 6-6-6-6"/>
+                    </svg>
+                </button>
+                <button type="button" class="modal-zoom-btn" id="modalZoomBtn" aria-pressed="false">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/>
+                    </svg>
+                    <span>Ampliar</span>
+                </button>
+            </div>
 
-        // Jp, é aqui que você vai mexer no nome do produto, no preço e na imagem se precisar trocar.
-        const produtos = [
-            { id: 1, nome: "Colar Flor de Pérola", preco: "R$ 87,00", imagem: "imagem 1.jfif" },
-            { id: 2, nome: "Colar Nó Náutico", preco: "R$ 42,00", imagem: "imagem 2.jfif" },
-            { id: 3, nome: "Colar Onda Celeste", preco: "R$ 28,00", imagem: "imagem 3.jfif" },
-            { id: 4, nome: "Colar Coral Radiante", preco: "R$ 28,00", imagem: "imagem 4.jfif" },
-            { id: 5, nome: "Colar Coração de Opala", preco: "R$ 42,00", imagem: "imagem 5.jfif" },
-            { id: 6, nome: "Colar Medalha de Outono", preco: "R$ 87,00", imagem: "imagem 6.jfif" },
-            { id: 7, nome: "Colar Enlace Natureza", preco: "R$ 68,00", imagem: "imagem 7.jfif" },
-            { id: 8, nome: "Colar Nó Sálvia", preco: "R$ 68,00", imagem: "imagem 8.jfif" },
-            { id: 9, nome: "Colar Trama Avelã", preco: "R$ 35,00", imagem: "imagem 9.jfif" },
-            { id: 10, nome: "Colar Nós Terracota", preco: "R$ 45,00", imagem: "imagem 10.jfif" },
-            { id: 11, nome: "Colar Coração Bordô", preco: "R$ 75,00", imagem: "imagem 11.jfif" },
-            { id: 12, nome: "Colar Olho Grego Marinho", preco: "R$ 55,00", imagem: "imagem 12.jfif" },
-            { id: 13, nome: "Colar Duplo Desejo", preco: "R$ 70,00", imagem: "imagem 13.jfif" },
-            { id: 14, nome: "Colar Gravatinha Ébano", preco: "R$ 35,00", imagem: "imagem 14.jfif" },
-            { id: 15, nome: "Colar Gravatinha Magenta", preco: "R$ 42,00", imagem: "imagem 15.jfif" },
-            { id: 16, nome: "Colar Nó Rubi", preco: "R$ 42,00", imagem: "imagem 16.jfif" },
-            { id: 17, nome: "Colar Trama Noturna", preco: "R$ 55,00", imagem: "imagem 17.jfif" },
-            { id: 18, nome: "Colar Trama Solar", preco: "R$ 45,00", imagem: "imagem 18.jfif" },
-            { id: 19, nome: "Colar Gota de Resina", preco: "R$ 58,00", imagem: "imagem 19.jfif" },
-            { id: 20, nome: "Colar Espiral Neve", preco: "R$ 42,00", imagem: "imagem 20.jfif" },
-            { id: 21, nome: "Colar Trama Zigue-Zague", preco: "R$ 28,00", imagem: "imagem 21.jfif" },
-            { id: 22, nome: "Colar Medalha Primavera", preco: "R$ 87,00", imagem: "imagem 22.jfif" },
-            { id: 23, nome: "Colar Âmbar Clássico", preco: "R$ 55,00", imagem: "imagem 23.jfif" },
-            { id: 24, nome: "Colar Gravatinha Terracota", preco: "R$ 35,00", imagem: "imagem 24.jfif" },
-            { id: 25, nome: "Colar Nós Entrelaçados Rubi", preco: "R$ 67,00", imagem: "imagem 25.jfif" },
-            { id: 26, nome: "Colar Espiral Magenta", preco: "R$ 42,00", imagem: "imagem 26.jfif" }
-        ];
+            <div class="modal-content">
+                <div class="modal-meta">
+                    <span id="modalNumber">Peça 01 de 26</span>
+                    <span class="modal-dot" aria-hidden="true"></span>
+                    <span id="modalCategory">Com pingente</span>
+                </div>
 
-        function renderCatalogo() {
-            const grid = document.getElementById('productGrid');
-            
-            produtos.forEach(product => {
-                const message = encodeURIComponent(`${CONFIG.textoPadrao}${product.nome}`);
-                const link = `https://wa.me/${CONFIG.whatsapp}?text=${message}`;
-                
-                const card = document.createElement('div');
-                card.className = 'card fade-in';
-                card.innerHTML = `
-                    <div class="image-box">
-                        <img src="${product.imagem}" alt="${product.nome}" loading="lazy">
+                <h2 class="modal-title" id="modalTitle">Colar Flor de Pérola</h2>
+                <p class="modal-price" id="modalPrice">R$ 87,00</p>
+
+                <div class="modal-divider"></div>
+
+                <div class="modal-note-group">
+                    <label for="modalNoteInput" class="modal-note-label">Observação opcional para a mensagem</label>
+                    <input type="text" id="modalNoteInput" class="modal-note-input" placeholder="Ex: Para presente de Dia das Mães" maxlength="140">
+                </div>
+
+                <div class="modal-wa-preview">
+                    <strong>Mensagem que será enviada no WhatsApp</strong>
+                    <span id="modalWaPreviewText">Olá, tudo bem? Tenho interesse no Colar Flor de Pérola</span>
+                </div>
+
+                <div class="modal-actions">
+                    <a href="https://wa.me/41988367660" target="_blank" rel="noopener noreferrer" class="btn btn-primary-dark" id="modalWaBtn">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+                        </svg>
+                        <span>Comprar via WhatsApp</span>
+                    </a>
+
+                    <div class="modal-secondary-row">
+                        <button type="button" class="btn btn-outline-dark" id="modalFavBtn" aria-pressed="false">
+                            <span>Salvar peça</span>
+                        </button>
+                        <button type="button" class="btn btn-outline-dark" id="modalShareBtn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                            </svg>
+                            <span>Copiar link</span>
+                        </button>
                     </div>
-                    <div class="info-box">
-                        <h3 class="product-name">${product.nome}</h3>
-                        <div class="divisor-card"></div>
-                        <p class="product-price">${product.preco}</p>
-                        <a href="${link}" target="_blank" class="btn-whatsapp">Comprar via WhatsApp</a>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
+                </div>
+            </div>
+        </div>
+    </div>
 
-        function scrollObserver() {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                    }
-                });
-            }, { threshold: 0.1 });
+    <!-- Selection Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true">
+        <aside class="selection-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+            <div class="drawer-header">
+                <h2 class="drawer-title" id="drawerTitle">Minha Seleção</h2>
+                <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Fechar minha seleção">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M18 6 6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="drawer-body" id="drawerBody"></div>
+            <div class="drawer-footer" id="drawerFooter" hidden>
+                <div class="drawer-total-row">
+                    <span class="drawer-total-label">Total estimado</span>
+                    <span class="drawer-total-value" id="drawerTotalValue">R$ 0,00</span>
+                </div>
+                <a href="https://wa.me/41988367660" target="_blank" rel="noopener noreferrer" class="btn btn-primary-dark" id="drawerWaBtn">
+                    <span>Enviar seleção no WhatsApp</span>
+                </a>
+                <button type="button" class="drawer-clear-btn" id="drawerClearBtn">Limpar seleção</button>
+            </div>
+        </aside>
+    </div>
 
-            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-        }
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-        window.onload = () => {
-            renderCatalogo();
-            scrollObserver();
-            setTimeout(() => {
-                document.querySelector('header').classList.add('visible');
-                document.querySelector('footer').classList.add('visible');
-            }, 100);
-        };
-    </script>
+    <script src="produtos.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
