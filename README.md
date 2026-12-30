@@ -1,61 +1,39 @@
-# Ju Dahmer Ateliê — Loja Editorial
+# Ju Dahmer Ateliê — Catálogo, Cadastrador & Conversor de Imagem
 
-Catálogo editorial da **Ju Dahmer Ateliê**, publicado no GitHub Pages em:
-**https://lucasrodr07.github.io/Teste-Ju-Dahmer/**
+Catálogo editorial mobile-first da **Ju Dahmer Ateliê**, publicado no GitHub Pages:
 
----
-
-## Como funciona a arquitetura (Site + Repositório de Cadastro)
-
-O site separa **visual/código** de **dados da loja**:
-
-- **Este repositório (`lucasrodr07/Teste-Ju-Dahmer`)**: contém o design editorial, as fotos originais da coleção (`imagem 1.jfif` a `imagem 26.jfif`, `logo.png`), miniaturas WebP otimizadas e o espelho local de segurança (`data/*.json` + `fallback-data.js`).
-- **Repositório de cadastro (`lucasrodr07/ju-dahmer-cadastro`)**: funciona como o **banco de dados público** (`produtos.json`, `campanha.json` e `config.json`). Ao abrir o site, o catálogo busca automaticamente os arquivos mais recentes de:
-  `https://raw.githubusercontent.com/lucasrodr07/ju-dahmer-cadastro/main/`
-- **Fallback automático**: se o fetch remoto falhar ou estiver indisponível, o site carrega imediatamente o espelho local idêntico sem erro e sem interromper a navegação. (Para testar o modo fallback diretamente, abra `?fallback=1`).
+- **Catálogo da loja:** https://lucasrodr07.github.io/Teste-Ju-Dahmer/
+- **Cadastrador + Conversor de Imagem + Gerador de Código:** https://lucasrodr07.github.io/Teste-Ju-Dahmer/?cadastro=1
+- **Personalizar Campanha (6 presets):** https://lucasrodr07.github.io/Teste-Ju-Dahmer/?studio=1
+- **Repositório de cadastro (banco de dados JSON):** https://github.com/lucasrodr07/ju-dahmer-cadastro
 
 ---
 
-## Como cadastrar/editar produtos e preços
+## O que tem dentro do site
 
-Você **não precisa mexer no código deste repositório**:
-
-1. Acesse o repositório **[`lucasrodr07/ju-dahmer-cadastro`](https://github.com/lucasrodr07/ju-dahmer-cadastro)**.
-2. Edite **`produtos.json`** para alterar nome, preço, categoria ou remover peças.
-3. Para **novas peças**, suba a foto em `ju-dahmer-cadastro/imagens/` (ex.: `imagens/colar-novo.jpg`) e adicione o item em `produtos.json` apontando para `"imagem": "imagens/colar-novo.jpg"`.
-4. Faça commit na `main`. O site lerá os dados atualizados automaticamente.
-
-> Para alterar o número de WhatsApp (`41988367660`) ou a mensagem padrão, edite **`config.json`** no repositório `ju-dahmer-cadastro`.
-
----
-
-## Como trocar ou personalizar a campanha
-
-O site conta com **6 presets prontos de campanha**, alterando títulos, subtítulos, cor sólida de destaque, peças em destaque no hero, texto editorial e frase de fechamento — **sem tocar no código do catálogo**:
-
-| Preset (`campanhaAtiva`) | Campanha |
-| --- | --- |
-| `"dia-das-maes"` | Dia das Mães *(padrão)* |
-| `"dia-dos-namorados"` | Dia dos Namorados |
-| `"natal"` | Natal |
-| `"aniversario"` | Aniversário / Presente |
-| `"colecao-nova"` | Coleção Nova |
-| `"perene"` | Sem campanha / Perene |
-
-### Passo a passo rápido
-1. **Prévia ao vivo no próprio site**: clique em **Personalizar campanha** no rodapé da loja (ou abra `https://lucasrodr07.github.io/Teste-Ju-Dahmer/?studio=1`).
-2. Teste os 6 presets, ajuste textos, cor sólida ou peça principal em destaque se desejar, e clique em **Copiar JSON** ou **Baixar JSON**.
-3. Cole/substitua o conteúdo em **`campanha.json`** no repositório [`lucasrodr07/ju-dahmer-cadastro`](https://github.com/lucasrodr07/ju-dahmer-cadastro) e faça commit na `main`.
-
-> **Prévia por link:** você também pode abrir qualquer preset diretamente pela URL, por exemplo:
-> - `?campanha=dia-dos-namorados`
-> - `?campanha=natal`
-> - `?campanha=aniversario`
-> - `?campanha=colecao-nova`
-> - `?campanha=perene`
+1. **Catálogo imediato no celular e desktop**: produtos visíveis logo ao abrir (sem hero gigante), busca por nome ou código (`JD-001`..`JD-026`), filtros por estilo e faixa de valor, modal ampliável com zoom e pedido direto no WhatsApp (`41988367660`).
+2. **Área da Loja / Cadastrador** (botão **Cadastrar produto** no topo ou `?cadastro=1`):
+   - Cadastro completo: código/SKU automático (`JD-027` em diante), nome, preço, categoria, descrição, destaque e status ativo/oculto.
+   - Lista com todos os produtos cadastrados para **Editar**, **Duplicar** ou **Excluir**.
+   - Salva rascunho automático no aparelho (`localStorage`) para testar no catálogo antes de publicar.
+3. **Conversor de Imagem 3:4 integrado**:
+   - Envie foto direto do celular (`JPG`, `PNG`, `WebP`, `JFIF` e `HEIC` quando suportado pelo navegador).
+   - Recorte e enquadre em **3:4** (zoom + arrastar ou controles horizontal/vertical), redimensione (`600×800`, `900×1200` ou `1200×1600`) e converta em **WebP e JPG otimizados** mostrando o peso antes/depois.
+   - Baixe o arquivo já nomeado no padrão correto para a pasta `imagens/` de `ju-dahmer-cadastro`.
+4. **Gerador de Código (SKU + JSON)**:
+   - Gera automaticamente o SKU (`JD-027`) e o bloco JSON pronto para colar, com botões **Copiar código**, **Copiar produtos.json**, **Baixar produtos.json** e **Baixar imagem**.
+5. **Campanhas personalizáveis (6 presets)**:
+   - `dia-das-maes`, `dia-dos-namorados`, `natal`, `aniversario`, `colecao-nova` e `perene`.
 
 ---
 
-## Publicação
+## Como publicar um produto novo (3 passos pelo celular)
 
-Publicado via **GitHub Pages** direto da branch `main` (pasta raiz `/`), sem etapa de build necessária.
+1. Abra o **Cadastrador** pelo botão **Cadastrar** no topo (ou em `?cadastro=1`).
+2. Envie a foto no **Conversor de imagem (3:4)**, ajuste o enquadramento e toque em **Baixar WebP** (ou **Baixar JPG**).
+3. Preencha nome e preço, toque em **Salvar no rascunho** e depois em **Baixar produtos.json** (ou **Copiar código**).
+4. No repositório [`lucasrodr07/ju-dahmer-cadastro`](https://github.com/lucasrodr07/ju-dahmer-cadastro):
+   - Suba a imagem baixada na pasta `imagens/`.
+   - Atualize `produtos.json` e faça commit na branch `main`.
+
+> **Segurança (Fallback automático):** o site consome os JSONs públicos de `lucasrodr07/ju-dahmer-cadastro`, mas mantém um espelho local idêntico (`data/*.json` + `fallback-data.js`) caso o GitHub esteja temporariamente inacessível (testável via `?fallback=1`).
